@@ -1,0 +1,38 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Dataset & Preprocessed Data (File besar, unduh via Kaggle)
+# Hanya struktur folder yang di-commit (via .gitkeep), isi gambar diabaikan.
+dataset/**/*
+!dataset/**/
+!dataset/**/.gitkeep
+*.cache
+*.npz
+*.zip
+*.tar.gz
+
+# Local agent/tool config
+.commandcode/
+
+# IDE & System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
