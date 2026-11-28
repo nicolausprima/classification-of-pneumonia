@@ -7,7 +7,7 @@ import torchvision.models as tv_models
 class CustomCNN(nn.Module):
     """
     Model 1: 4-Layer Convolutional Neural Network (Baseline scratch)
-    Input shape: (B, 1, 150, 150)
+    Input shape: (B, 1, 150, 150) dalam range [0, 1]
     Output shape: (B, 1) Logits
     """
     def __init__(self):
@@ -51,15 +51,19 @@ class CustomCNN(nn.Module):
 
 def build_resnet50(pretrained=False):
     """
-    Model 2: Pretrained ResNet50 disesuaikan untuk 1 channel (Grayscale)
+    Model 2: ResNet50 disesuaikan untuk 1 channel (Grayscale).
+    Saat pretrained=True, bobot RGB conv1 dirata-ratakan ke 1-channel agar filter awal terjaga.
     """
     weights = tv_models.ResNet50_Weights.DEFAULT if pretrained else None
     model = tv_models.resnet50(weights=weights)
-    
-    # Ganti conv1 dari 3 channel RGB menjadi 1 channel Grayscale
-    model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
-    
-    # Ganti classification head menjadi binary classification
+
+    old_conv1 = model.conv1
+    new_conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
+    if pretrained:
+        with torch.no_grad():
+            new_conv1.weight.copy_(old_conv1.weight.mean(dim=1, keepdim=True))
+    model.conv1 = new_conv1
+
     model.fc = nn.Sequential(
         nn.Linear(model.fc.in_features, 128),
         nn.ReLU(),
@@ -75,7 +79,7 @@ def load_model(model_name, weights_path, device='cpu'):
     """
     device = torch.device(device)
     name = model_name.lower()
-    
+
     if name in ['custom_cnn', 'cnn', 'baseline']:
         model = CustomCNN()
     elif name in ['resnet50', 'resnet']:

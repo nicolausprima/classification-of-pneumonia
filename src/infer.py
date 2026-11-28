@@ -1,12 +1,11 @@
 """
 Script Inferensi Cepat untuk Klasifikasi Citra X-Ray Dada
 Contoh penggunaan:
-    python src/infer.py --image dataset/test/PNEUMONIA/person100_bacteria_475.jpeg --model custom_cnn
-    python src/infer.py --image dataset/test/NORMAL/IM-0001-0001.jpeg --model resnet50
-    python src/infer.py --image dataset/test/PNEUMONIA/person100_bacteria_475.jpeg --model yolo
+    python -m src.infer --image dataset/test/PNEUMONIA/person100_bacteria_475.jpeg --model custom_cnn
+    python -m src.infer --image dataset/test/NORMAL/IM-0001-0001.jpeg --model resnet50
+    python -m src.infer --image dataset/test/PNEUMONIA/person100_bacteria_475.jpeg --model yolo
 """
 
-import os
 import argparse
 import torch
 from .dataset import preprocess_single_image
@@ -20,12 +19,14 @@ def infer_image(image_path, model_type='custom_cnn', weights_path=None, device=N
     if device is None:
         device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
+    mtype = model_type.lower()
+
     # 1. Inferensi menggunakan YOLOv8
-    if model_type.lower() == 'yolo':
+    if mtype == 'yolo':
         from ultralytics import YOLO
         if weights_path is None:
             weights_path = 'models/yolov8_best.pt'
-        
+
         yolo = YOLO(weights_path)
         results = yolo.predict(source=image_path, verbose=False)
         r = results[0]
@@ -35,14 +36,12 @@ def infer_image(image_path, model_type='custom_cnn', weights_path=None, device=N
         return class_name, confidence
 
     # 2. Inferensi menggunakan PyTorch (Custom CNN / ResNet50)
+    is_resnet = mtype in ['resnet50', 'resnet']
     if weights_path is None:
-        if model_type.lower() in ['custom_cnn', 'cnn']:
-            weights_path = 'models/custom_cnn_weights.pth'
-        else:
-            weights_path = 'models/resnet50_weights.pth'
+        weights_path = 'models/resnet50_weights.pth' if is_resnet else 'models/custom_cnn_weights.pth'
 
-    model = load_model(model_type, weights_path, device=device)
-    tensor, _ = preprocess_single_image(image_path)
+    model = load_model(mtype, weights_path, device=device)
+    tensor, _ = preprocess_single_image(image_path, normalize_imagenet=is_resnet)
     tensor = tensor.to(device)
 
     with torch.no_grad():

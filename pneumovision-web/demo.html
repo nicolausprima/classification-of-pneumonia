@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>document.documentElement.classList.add('js');window.setTimeout(function(){document.documentElement.classList.add('pv-fallback');}, 2500);</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demo PneumoVision: konsol uji foto rontgen, evaluasi model, dan kurva pelatihan.">
+  <title>Demo PneumoVision: Satu Halaman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="demo-nav">
+    <div class="demo-nav__inner">
+      <a class="demo-nav__brand" href="index.html" aria-label="Kembali ke beranda PneumoVision">
+        <svg viewBox="0 0 22 20" fill="none" style="stroke:var(--red)" stroke-width="1.6" aria-hidden="true">
+          <circle cx="11" cy="10" r="9"></circle>
+          <path d="M11 3.5v13M11 8c-2.2-2-5.2-1-5.2 2.1 0 2 2.1 3.2 5.2 4.2M11 8c2.2-2 5.2-1 5.2 2.1 0 2-2.1 3.2-5.2 4.2"></path>
+        </svg>
+        PneumoVision
+      </a>
+      <nav class="demo-nav__links" aria-label="Navigasi demo">
+        <a href="#inferensi" class="is-active">Uji Foto</a>
+        <a href="#evaluasi">Evaluasi</a>
+        <a href="#pelatihan">Pelatihan</a>
+      </nav>
+      <a class="btn btn--dark demo-nav__cta" href="#inferensi">Uji foto</a>
+    </div>
+  </header>
+
+  <main class="demo">
+
+    <!-- 01 — Inference console -->
+    <section class="demo-section" id="inferensi">
+      <div class="demo-section__head">
+        <div>
+          <h2>Konsol diagnosis foto rontgen</h2>
+          <p>Pilih model dan foto sampel untuk melihat hasil prediksi.</p>
+        </div>
+        <span class="demo-section__no">01</span>
+      </div>
+      <div class="demo-section__body">
+        <div class="card engine-bar" style="margin-bottom:24px">
+          <span class="engine-bar__label">Pilih model:</span>
+          <div class="model-tabs" role="tablist" aria-label="Pilih model">
+            <button class="model-tabs__btn is-active" type="button" data-model="yolo" role="tab" aria-selected="true">YOLOv8-cls (90.87%)</button>
+            <button class="model-tabs__btn" type="button" data-model="resnet" role="tab" aria-selected="false">ResNet50 (87.50%)</button>
+            <button class="model-tabs__btn" type="button" data-model="cnn" role="tab" aria-selected="false">Custom CNN (83.01%)</button>
+          </div>
+        </div>
+
+        <div class="grid-2 grid-2--console">
+          <article class="card viewer">
+            <h4>Foto rontgen masukan</h4>
+            <p class="viewer__file" id="viewer-file">Sampel uji pneumonia #100</p>
+            <div class="viewer__plate">
+              <img class="viewer__image" id="viewer-image" src="assets/img/sample-pneumonia.jpeg" alt="Citra X-ray dada pasien pneumonia">
+              <p class="viewer__caption" id="viewer-caption">Foto rontgen dada (resolusi 160x160 piksel)</p>
+            </div>
+            <p class="viewer__samples-title">Pilih sampel uji lain</p>
+            <div class="viewer__samples" aria-label="Sampel uji lain">
+              <button class="sample is-active" type="button" data-sample="pneumonia" data-image="assets/img/sample-pneumonia.jpeg" data-file="Sampel uji pneumonia #100">
+                <img src="assets/img/sample-pneumonia.jpeg" alt="">
+                <span>Sampel Pneumonia<small class="red">Label dokter: Pneumonia</small></span>
+              </button>
+              <button class="sample" type="button" data-sample="normal" data-image="assets/img/sample-normal.jpeg" data-file="Sampel uji normal #01">
+                <img src="assets/img/sample-normal.jpeg" alt="">
+                <span>Sampel Normal<small class="green">Label dokter: Normal</small></span>
+              </button>
+            </div>
+            <input type="file" id="viewer-file-input" accept="image/jpeg,image/png" hidden>
+            <button class="viewer__upload" id="viewer-upload" type="button">Pilih foto rontgen lain (.jpeg / .png)</button>
+          </article>
+
+          <div class="stack">
+            <article class="card pad">
+              <div class="result__head">
+                <p class="result__label">Hasil klasifikasi <span id="result-model">YOLOv8-cls</span></p>
+              </div>
+              <p class="result__stamp" id="result-stamp">Pneumonia</p>
+              <p class="result__confidence">Keyakinan model: <span class="mono" id="result-confidence">100.00%</span></p>
+              <div class="prob-row">
+                <div class="prob-row__head"><span>Pneumonia</span><span class="mono red" id="prob-pneu">100.00%</span></div>
+                <div class="prob-track prob-track--pneu"><div class="prob-fill prob-fill--pneu" id="prob-bar" style="width:100.00%"></div></div>
+              </div>
+              <div class="prob-row">
+                <div class="prob-row__head"><span>Normal</span><span class="mono muted" id="prob-normal">0.00%</span></div>
+                <div class="prob-track prob-track--norm"><div class="prob-fill prob-fill--norm" id="prob-normal-bar" style="width:0%"></div></div>
+              </div>
+            </article>
+
+            <article class="card pad">
+              <h4 class="card__title">Perbandingan tiga model</h4>
+              <p class="card__sub">Hasil prediksi masing-masing model pada foto ini</p>
+              <div class="consensus-list" id="consensus-list">
+                <div class="consensus-row">
+                  <div><div class="consensus-row__name">YOLOv8-cls</div><div class="consensus-row__file">Model terpilih</div></div>
+                  <span class="consensus-row__class red">Pneumonia</span>
+                  <span class="consensus-row__pct">100.00%</span>
+                </div>
+                <div class="consensus-row">
+                  <div><div class="consensus-row__name">ResNet50</div><div class="consensus-row__file">Model pralatih</div></div>
+                  <span class="consensus-row__class green">Pneumonia</span>
+                  <span class="consensus-row__pct">99.89%</span>
+                </div>
+                <div class="consensus-row">
+                  <div><div class="consensus-row__name">Custom CNN</div><div class="consensus-row__file">Model buatan sendiri</div></div>
+                  <span class="consensus-row__class slate">Pneumonia</span>
+                  <span class="consensus-row__pct">93.42%</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="trace">
+              <h4>Alur pembacaan</h4>
+              <ol id="trace-list">
+                <li>Membaca foto rontgen dalam skala abu-abu</li>
+                <li>Menyesuaikan ukuran foto ke 160x160 piksel</li>
+                <li>Menghitung peluang Pneumonia vs Normal</li>
+                <li>Peluang Pneumonia: 100.00%</li>
+                <li class="trace__final">Ketiga model sepakat: Pneumonia</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — Evaluation -->
+    <section class="demo-section" id="evaluasi">
+      <div class="demo-section__head">
+        <div>
+          <h2>Evaluasi model pada 624 foto rontgen uji</h2>
+          <p>Diuji terpisah pada 390 foto pneumonia dan 234 foto normal.</p>
+        </div>
+        <span class="demo-section__no">02</span>
+      </div>
+      <div class="demo-section__body">
+        <div class="card kpi-strip" style="margin-bottom:24px">
+          <div class="kpi"><p class="kpi__label">Akurasi uji YOLOv8-cls</p><p class="kpi__value red">90.87%</p><p class="kpi__note">567 dari 624 tebakan tepat</p></div>
+          <div class="kpi"><p class="kpi__label">Sensitivitas pneumonia</p><p class="kpi__value">99.23%</p><p class="kpi__note">387 tepat, 3 kasus terlewat</p></div>
+          <div class="kpi"><p class="kpi__label">Total foto rontgen</p><p class="kpi__value">5,856</p><p class="kpi__note">4,468 latih, 764 validasi, 624 uji</p></div>
+          <div class="kpi"><p class="kpi__label">Ketepatan foto normal</p><p class="kpi__value">76.92%</p><p class="kpi__note">180 dari 234 foto normal benar</p></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px">
+          <article class="card pad">
+            <div class="card-head--split">
+              <div>
+                <h3 class="card__title">Perbandingan performa tiga model</h3>
+                <p class="card__sub">Skor pada 624 foto uji (dalam persen)</p>
+              </div>
+              <div class="legend legend--inline">
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--green)"></i>ResNet50</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--slate)"></i>Custom CNN</span>
+              </div>
+            </div>
+            <div class="bench-chart">
+              <div class="bench-y" aria-hidden="true">
+                <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+              </div>
+              <div class="bench-plot">
+                <div class="bench-plot__grid" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="bench-grid">
+                  <div class="bench-group"><div class="bench-bars">
+                    <div class="bench-bar" style="height:90.9%;background:var(--red)"><span>90.9</span></div>
+                    <div class="bench-bar" style="height:87.5%;background:var(--green)"><span>87.5</span></div>
+                    <div class="bench-bar" style="height:83.0%;background:var(--slate)"><span>83.0</span></div>
+                  </div><p class="bench-group__label">Akurasi</p></div>
+                  <div class="bench-group"><div class="bench-bars">
+                    <div class="bench-bar" style="height:98.4%;background:var(--red)"><span>98.4</span></div>
+                    <div class="bench-bar" style="height:98.8%;background:var(--green)"><span>98.8</span></div>
+                    <div class="bench-bar" style="height:88.6%;background:var(--slate)"><span>88.6</span></div>
+                  </div><p class="bench-group__label">Presisi</p></div>
+                  <div class="bench-group"><div class="bench-bars">
+                    <div class="bench-bar" style="height:76.9%;background:var(--red)"><span>76.9</span></div>
+                    <div class="bench-bar" style="height:67.5%;background:var(--green)"><span>67.5</span></div>
+                    <div class="bench-bar" style="height:62.8%;background:var(--slate)"><span>62.8</span></div>
+                  </div><p class="bench-group__label">Sensitivitas</p></div>
+                  <div class="bench-group"><div class="bench-bars">
+                    <div class="bench-bar" style="height:86.3%;background:var(--red)"><span>86.3</span></div>
+                    <div class="bench-bar" style="height:80.2%;background:var(--green)"><span>80.2</span></div>
+                    <div class="bench-bar" style="height:73.5%;background:var(--slate)"><span>73.5</span></div>
+                  </div><p class="bench-group__label">F1-Score</p></div>
+                </div>
+              </div>
+            </div>
+            <p class="bench-foot">Sensitivitas kelas normal naik ke 67.52% (ResNet50) dan 62.82% (Custom CNN), dengan YOLOv8-cls tertinggi di 76.92%.</p>
+          </article>
+
+          <article class="card pad">
+            <h3 class="card__title">Matriks hasil YOLOv8-cls</h3>
+            <p class="card__sub">Sebaran prediksi terhadap label dokter (624 foto)</p>
+            <div class="matrix">
+              <div></div>
+              <div class="matrix__head">Prediksi pneumonia</div>
+              <div class="matrix__head">Prediksi normal</div>
+              <div class="matrix__row">Aktual pneumonia</div>
+              <div class="matrix__cell" style="background:var(--green);color:var(--surface)"><b>387</b><small>Benar pneumonia</small></div>
+              <div class="matrix__cell" style="background:var(--fc-red-soft);color:var(--red)"><b>3</b><small>Lolos sebagai normal</small></div>
+              <div class="matrix__row">Aktual normal</div>
+              <div class="matrix__cell" style="background:var(--fc-amber-soft);color:var(--amber-dark)"><b>54</b><small>Salah duga pneumonia</small></div>
+              <div class="matrix__cell" style="background:var(--fc-green-soft);color:var(--green)"><b>180</b><small>Benar normal</small></div>
+            </div>
+            <p class="card__foot red">3 dari 390 kasus pneumonia terlewat.</p>
+          </article>
+        </div>
+
+        <article class="card pad">
+          <h3 class="card__title">Ringkasan evaluasi seluruh model</h3>
+          <p class="card__sub" style="margin-bottom:24px">Perbandingan hasil pengujian pada 624 foto baru.</p>
+          <table class="demo-table">
+            <thead><tr><th>Model</th><th>Lama latih</th><th>Akurasi</th><th>Presisi</th><th>Sensitivitas</th><th>F1-Score</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Terbaik dan paling seimbang</div></td><td>10 putaran</td><td class="red"><strong>90.87%</strong></td><td>98.36%</td><td class="green"><strong>76.92%</strong></td><td>86.33%</td><td class="red">Terpilih</td></tr>
+              <tr><td><div class="model-name">ResNet50</div><div class="model-sub">Model pralatih</div></td><td>12 putaran</td><td><strong>87.50%</strong></td><td>98.75%</td><td class="green">67.52%</td><td><strong>80.20%</strong></td><td class="muted">Pembanding</td></tr>
+              <tr><td><div class="model-name">Custom CNN</div><div class="model-sub">Model buatan sendiri</div></td><td>12 putaran</td><td><strong>83.01%</strong></td><td>88.55%</td><td class="warn">62.82%</td><td><strong>73.50%</strong></td><td class="muted">Dasar</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 — Training curves -->
+    <section class="demo-section" id="pelatihan">
+      <div class="demo-section__head">
+        <div>
+          <h2>Kurva pelatihan model</h2>
+          <p>Perbandingan kurva loss, akurasi latih vs validasi, dan kondisi latih tiap model.</p>
+        </div>
+        <span class="demo-section__no">03</span>
+      </div>
+      <div class="demo-section__body">
+        <div class="grid-2 grid-2--even" style="margin-bottom:24px">
+          <article class="card pad">
+            <div class="card-head--split">
+              <div>
+                <h3 class="card__title">Kurva Train Loss vs Val Loss</h3>
+                <p class="card__sub">Garis putus: loss latih. Garis penuh: loss validasi.</p>
+              </div>
+              <div class="legend legend--inline">
+                <span class="legend__item"><i class="legend__swatch legend__swatch--dashed" style="border-color:var(--ink)"></i>Latih</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--green)"></i>ResNet50</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--slate)"></i>Custom CNN</span>
+              </div>
+            </div>
+
+            <div class="mini-chart-head">
+              <span>ResNet50 (stabil dengan augmentasi)</span>
+              <span class="mono muted">Terendah: 0.0660 (putaran 8)</span>
+            </div>
+            <svg class="curves curves--mini" viewBox="0 0 600 116" role="img" aria-label="Kurva Train Loss vs Val Loss ResNet50 12 putaran">
+              <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+              <line class="grid-line" x1="44" y1="54" x2="584" y2="54"></line>
+              <line class="axis-line" x1="44" y1="94" x2="584" y2="94"></line>
+              <text x="4" y="18">0.40</text><text x="4" y="58">0.20</text><text x="4" y="98">0.00</text>
+              <polyline class="curve--dashed" points="44,20 93,63 142,70 191,74 240,77 289,76 339,80 388,82 437,87 486,84 535,87 584,88" style="stroke:var(--green)"></polyline>
+              <polyline points="44,58 93,68 142,66 191,79 240,71 289,74 339,70 388,81 437,77 486,77 535,74 584,76" style="stroke:var(--green)"></polyline>
+              <text x="40" y="111">1</text><text x="138" y="111">3</text><text x="236" y="111">5</text><text x="335" y="111">7</text><text x="433" y="111">9</text><text x="528" y="111">11</text><text x="577" y="111">12</text>
+            </svg>
+
+            <div class="mini-chart-head" style="margin-top:16px">
+              <span>Custom CNN (fluktuasi awal lalu stabil)</span>
+              <span class="mono muted">Terendah: 0.2025 (putaran 10)</span>
+            </div>
+            <svg class="curves curves--mini" viewBox="0 0 600 116" role="img" aria-label="Kurva Train Loss vs Val Loss Custom CNN 12 putaran">
+              <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+              <line class="grid-line" x1="44" y1="54" x2="584" y2="54"></line>
+              <line class="axis-line" x1="44" y1="94" x2="584" y2="94"></line>
+              <text x="4" y="18">1.80</text><text x="4" y="58">0.90</text><text x="4" y="98">0.00</text>
+              <polyline class="curve--dashed" points="44,72 93,78 142,80 191,80 240,82 289,83 339,84 388,85 437,86 486,86 535,87 584,86" style="stroke:var(--slate)"></polyline>
+              <polyline points="44,19 93,20 142,44 191,52 240,65 289,19 339,49 388,36 437,84 486,85 535,78 584,82" style="stroke:var(--slate)"></polyline>
+              <text x="40" y="111">1</text><text x="138" y="111">3</text><text x="236" y="111">5</text><text x="335" y="111">7</text><text x="433" y="111">9</text><text x="528" y="111">11</text><text x="577" y="111">12</text>
+            </svg>
+            <p class="bench-foot">Bobot terbaik disimpan pada loss validasi terendah: putaran 8 (ResNet50 0.0660) dan putaran 10 (Custom CNN 0.2025).</p>
+          </article>
+
+          <article class="card pad">
+            <div class="card-head--split">
+              <div>
+                <h3 class="card__title">Akurasi Latih vs Validasi &amp; Uji</h3>
+                <p class="card__sub">Garis putus: akurasi latih. Garis penuh: akurasi validasi.</p>
+              </div>
+              <div class="legend legend--inline">
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--green)"></i>ResNet50</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--slate)"></i>Custom CNN</span>
+              </div>
+            </div>
+            <svg class="curves curves--acc" viewBox="0 0 600 248" role="img" aria-label="Grafik akurasi latih dan validasi 12 putaran untuk tiga model">
+              <line class="grid-line" x1="44" y1="18" x2="584" y2="18"></line>
+              <line class="grid-line" x1="44" y1="75" x2="584" y2="75"></line>
+              <line class="grid-line" x1="44" y1="132" x2="584" y2="132"></line>
+              <line class="grid-line" x1="44" y1="189" x2="584" y2="189"></line>
+              <line class="axis-line" x1="44" y1="218" x2="584" y2="218"></line>
+              <line class="ref-line" x1="44" y1="54" x2="584" y2="54"></line>
+              <text x="6" y="22">100%</text><text x="12" y="79">80%</text><text x="12" y="136">60%</text><text x="12" y="193">40%</text><text x="12" y="222">30%</text>
+              <text x="342" y="50" text-anchor="middle" class="ref-label">Uji ResNet50: 87.50%</text>
+              <polyline class="curve--dashed" points="44,59 93,47 142,44 191,40 240,39 289,37 339,35 388,33 437,30 486,32 535,31 584,30" style="stroke:var(--slate)"></polyline>
+              <polyline points="44,208 93,84 142,171 191,68 240,51 289,81 339,71 388,69 437,27 486,37 535,60 584,48" style="stroke:var(--slate)"></polyline>
+              <polyline class="curve--dashed" points="44,41 93,30 142,28 191,26 240,25 289,24 339,23 388,22 437,20 486,21 535,20 584,20" style="stroke:var(--green)"></polyline>
+              <polyline points="44,36 93,28 142,34 191,24 240,30 289,28 339,31 388,24 437,26 486,28 535,28 584,27" style="stroke:var(--green)"></polyline>
+              <polyline points="44,28 93,30 142,40 191,33 240,23 289,40 339,24 388,30 437,27 486,24" style="stroke:var(--red)"></polyline>
+              <text x="40" y="238">1</text><text x="89" y="238">2</text><text x="138" y="238">3</text><text x="187" y="238">4</text><text x="236" y="238">5</text><text x="285" y="238">6</text><text x="335" y="238">7</text><text x="384" y="238">8</text><text x="433" y="238">9</text><text x="479" y="238">10</text><text x="528" y="238">11</text><text x="577" y="238">12</text>
+            </svg>
+            <div class="gap-strip">
+              <div><span>ResNet50</span><b>Latih 99.31% → Uji 87.50%</b></div>
+              <div><span>Custom CNN</span><b>Latih 95.73% → Uji 83.01%</b></div>
+              <div><span>YOLOv8-cls</span><b class="red">Val 98.17% → Uji 90.87%</b></div>
+            </div>
+            <p class="bench-foot">Dengan augmentasi dan validasi 764 foto per pasien, jarak akurasi latih ke uji membaik dan kurva YOLO lebih stabil.</p>
+          </article>
+        </div>
+
+        <article class="card pad">
+          <h3 class="card__title">Ringkasan kondisi latih tiap model</h3>
+          <p class="card__sub">Ketiga model memakai pembagian data berbasis ID pasien yang sama (4,468 latih dan 764 validasi tanpa irisan pasien).</p>
+          <div class="train-cond-grid">
+            <div class="train-cond">
+              <div class="train-cond__head">
+                <span class="train-cond__name red">YOLOv8-cls</span>
+                <span class="train-cond__meta">10 putaran · 160x160</span>
+              </div>
+              <p class="train-cond__stat"><strong>4,468</strong> foto latih · <strong>764</strong> foto validasi</p>
+              <p class="train-cond__note">Memakai augmentasi otomatis dan split validasi 764 foto berbasis ID pasien, sehingga kurva validasi jauh lebih stabil (puncak 98.17%, uji 90.87%).</p>
+            </div>
+            <div class="train-cond">
+              <div class="train-cond__head">
+                <span class="train-cond__name green">ResNet50</span>
+                <span class="train-cond__meta">12 putaran · 150x150</span>
+              </div>
+              <p class="train-cond__stat"><strong>4,468</strong> foto latih · <strong>764</strong> foto validasi</p>
+              <p class="train-cond__note">Memakai augmentasi acak, bobot awal rata-rata RGB, normalisasi standar, dan checkpoint terbaik putaran 8 (loss 0.0660); akurasi uji naik ke 87.50%.</p>
+            </div>
+            <div class="train-cond">
+              <div class="train-cond__head">
+                <span class="train-cond__name slate">Custom CNN</span>
+                <span class="train-cond__meta">12 putaran · 150x150</span>
+              </div>
+              <p class="train-cond__stat"><strong>4,468</strong> foto latih · <strong>764</strong> foto validasi</p>
+              <p class="train-cond__note">Memakai augmentasi acak dan pembobot kelas. Bobot terbaik disimpan di putaran 10 (loss 0.2025), dengan akurasi uji naik ke 83.01%.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <span>Hasil evaluasi pada 624 foto rontgen uji.</span>
+    <span>PneumoVision, UAS Neuro Computing</span>
+  </footer>
+
+  <script src="assets/js/app.js?v=5"></script>
+</body>
+</html>

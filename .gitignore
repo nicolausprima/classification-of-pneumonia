@@ -21,13 +21,23 @@ venv.bak/
 dataset/**/*
 !dataset/**/
 !dataset/**/.gitkeep
+dataset_yolo_split/
 *.cache
 *.npz
 *.zip
 *.tar.gz
 
+# Experiment Tracking & YOLO Runs (bobots final di models/ tetap di-track)
+runs/
+**/runs/
+mlruns/
+**/mlruns/
+notebooks/yolov8n-cls.pt
+*.log
+
 # Local agent/tool config
 .commandcode/
+.hallmark/
 
 # IDE & System Files
 .DS_Store
