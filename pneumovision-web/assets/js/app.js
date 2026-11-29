@@ -90,6 +90,22 @@
     sections.forEach((section) => observer.observe(section));
   }
 
+  /* Metric tooltip click toggle */
+  const metricTips = Array.from(document.querySelectorAll(".metric-tip"));
+  if (metricTips.length) {
+    metricTips.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = btn.classList.contains("is-open");
+        metricTips.forEach((item) => item.classList.remove("is-open"));
+        if (!wasOpen) btn.classList.add("is-open");
+      });
+    });
+    document.addEventListener("click", () => {
+      metricTips.forEach((item) => item.classList.remove("is-open"));
+    });
+  }
+
   /* Console: recorded predictions from the revised models (verified via src/infer.py) */
   const modelMeta = {
     yolo: { name: "YOLOv8-cls", desc: "Model terpilih", inputSize: "160x160" },

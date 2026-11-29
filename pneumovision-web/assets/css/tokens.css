@@ -101,10 +101,10 @@
   --color-tag-green-bg: oklch(26% 0.085 140 / 0.90);
   --color-tag-red-bg: oklch(30% 0.115 25 / 0.90);
 
-  /* Typography: Jakarta Sans family + JetBrains Mono for figures */
+  /* Typography: Jakarta Sans unified across display, body, and tabular numbers */
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --font-outlier: var(--font-body);
 
   /* SaaS Surfaces, Radii & Shadows */
   --radius-card: 12px;
