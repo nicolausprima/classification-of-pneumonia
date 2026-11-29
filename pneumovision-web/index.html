@@ -50,31 +50,21 @@
 
         <article class="report" aria-label="Contoh laporan uji sampel pasien">
           <div class="report__head">
-            <div>
-              <h2>Laporan uji sampel #100</h2>
-              <p>Foto rontgen dada pasien pneumonia</p>
-            </div>
-            <span class="conf-pill conf-pill--high">Keyakinan tinggi</span>
+            <h2>Laporan Uji #100</h2>
+            <span class="conf-pill conf-pill--mid">Sesuai label dokter</span>
           </div>
           <div class="report__body">
-            <div>
-              <img class="report__image" src="assets/img/sample-pneumonia.jpeg" alt="Citra X-ray dada pasien pneumonia">
-              <p class="report__caption">Foto rontgen dada (skala abu-abu)</p>
-            </div>
-            <div>
+            <img class="report__image" src="assets/img/sample-pneumonia.jpeg" alt="Citra X-ray dada pasien pneumonia">
+            <div class="report__detail">
               <p class="report__result-label">Hasil klasifikasi</p>
               <p class="report__stamp">Pneumonia</p>
-              <p class="report__confidence">Keyakinan YOLOv8-cls: 100.00%</p>
               <div class="report__models" aria-label="Perbandingan keyakinan tiga model">
                 <div class="report__row"><span>YOLOv8-cls</span><span class="mono red">100.00%</span></div>
                 <div class="report__row"><span>ResNet50</span><span class="mono">99.89%</span></div>
                 <div class="report__row"><span>Custom CNN</span><span class="mono">93.42%</span></div>
               </div>
+              <p class="report__consensus">Ketiga model memprediksi kelas yang sama.</p>
             </div>
-          </div>
-          <div class="report__foot">
-            <strong>Ketiga model memprediksi kelas yang sama.</strong>
-            <span>Sesuai label dokter</span>
           </div>
         </article>
       </div>
