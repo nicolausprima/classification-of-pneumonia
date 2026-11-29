@@ -355,16 +355,45 @@
       const file = fileInput.files && fileInput.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         if (typeof reader.result !== "string") return;
-        viewerImage.src = reader.result;
+        const dataUrl = reader.result;
+        viewerImage.src = dataUrl;
         viewerFile.textContent = file.name;
         viewerImage.alt = "Citra X-ray unggahan pengguna";
         selectedSample = "custom";
+        delete sampleResults.custom;
         sampleButtons.forEach((item) => {
           item.classList.remove("is-active", "is-active--normal", "is-active--warn");
         });
         renderResult();
+
+        if (viewerPlate) viewerPlate.classList.add("is-scanning");
+        if (aiStatus) aiStatus.classList.add("is-loading");
+        if (aiStatusText) aiStatusText.textContent = "Menjalankan 3 model AI…";
+        uploadBtn.disabled = true;
+
+        try {
+          const resp = await fetch("/api/infer", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: dataUrl })
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const payload = await resp.json();
+          if (payload && payload.models) {
+            sampleResults.custom = payload;
+          }
+        } catch (err) {
+          delete sampleResults.custom;
+        } finally {
+          if (viewerPlate) viewerPlate.classList.remove("is-scanning");
+          if (aiStatus) aiStatus.classList.remove("is-loading");
+          if (aiStatusText) aiStatusText.textContent = "Model siap";
+          uploadBtn.disabled = false;
+          fileInput.value = "";
+          renderResult();
+        }
       };
       reader.readAsDataURL(file);
     });
