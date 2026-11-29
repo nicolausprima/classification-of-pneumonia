@@ -108,9 +108,18 @@
 
   /* Console: recorded predictions from the revised models (verified via src/infer.py) */
   const modelMeta = {
-    yolo: { name: "YOLOv8-cls", desc: "Model terpilih", inputSize: "160x160" },
-    resnet: { name: "ResNet50", desc: "Model pralatih", inputSize: "150x150" },
-    cnn: { name: "Custom CNN", desc: "Model buatan sendiri", inputSize: "150x150" }
+    yolo: {
+      name: "YOLOv8-cls",
+      desc: "Recall Pneumonia 99.23%, Recall Normal 76.92%"
+    },
+    resnet: {
+      name: "ResNet50",
+      desc: "Recall Pneumonia 99.49%, Recall Normal 67.52%"
+    },
+    cnn: {
+      name: "Custom CNN",
+      desc: "Recall Pneumonia 95.13%, Recall Normal 62.82%"
+    }
   };
 
   const sampleResults = {
@@ -148,37 +157,18 @@
     }
   };
 
-  const tabButtons = Array.from(document.querySelectorAll(".model-tabs__btn"));
-  const resultModel = document.getElementById("result-model");
-  const resultStamp = document.getElementById("result-stamp");
-  const resultConfidence = document.getElementById("result-confidence");
-  const probPneu = document.getElementById("prob-pneu");
-  const probNormal = document.getElementById("prob-normal");
-  const probBar = document.getElementById("prob-bar");
-  const probNormalBar = document.getElementById("prob-normal-bar");
   const consensusList = document.getElementById("consensus-list");
   const consensusBadge = document.getElementById("consensus-badge");
-  const viewerCaption = document.getElementById("viewer-caption");
-  const gaugeArc = document.getElementById("gauge-arc");
-  const gaugeValue = document.getElementById("gauge-value");
-  const confBadge = document.getElementById("conf-badge");
+  const summaryBox = document.getElementById("consensus-summary-box");
+  const summaryLabel = document.getElementById("consensus-summary-label");
+  const summaryVerdict = document.getElementById("consensus-verdict");
+  const summaryNote = document.getElementById("consensus-verdict-note");
   const viewerPlate = document.getElementById("viewer-plate");
   const aiStatus = document.getElementById("ai-status");
   const aiStatusText = document.getElementById("ai-status-text");
 
-  let selectedModel = "yolo";
   let selectedSample = "pneumonia";
   let scanTimer = null;
-
-  function getConfidenceBand(pct, verdict) {
-    if (pct < 70) return { cls: "conf-pill--low", text: "Keyakinan sedang (<70%)", stroke: "var(--amber-dark)" };
-    if (pct <= 90) return { cls: "conf-pill--mid", text: "Keyakinan baik (70% s.d. 90%)", stroke: "var(--green-fill)" };
-    return {
-      cls: verdict === "Normal" ? "conf-pill--mid" : "conf-pill--high",
-      text: "Keyakinan tinggi (>90%)",
-      stroke: verdict === "Normal" ? "var(--green-fill)" : "var(--red)"
-    };
-  }
 
   function renderConsensus(sampleData) {
     if (!consensusList) return;
@@ -189,13 +179,22 @@
         consensusBadge.className = "consensus-badge consensus-badge--empty";
         consensusBadge.textContent = "Menunggu uji lokal";
       }
+      if (summaryBox && summaryLabel && summaryVerdict && summaryNote) {
+        summaryBox.className = "consensus-summary is-empty";
+        summaryLabel.textContent = "Status analisis";
+        summaryVerdict.className = "consensus-summary__verdict muted";
+        summaryVerdict.textContent = "Memproses citra";
+        summaryNote.textContent = "Foto unggahan sedang diproses secara bersamaan oleh YOLOv8-cls, ResNet50, dan Custom CNN.";
+      }
       consensusList.innerHTML = keys.map((key) => {
         const meta = modelMeta[key];
         return (
           '<div class="consensus-row">' +
-            '<div><div class="consensus-row__name">' + meta.name + '</div><div class="consensus-row__file">' + meta.desc + '</div></div>' +
-            '<span class="consensus-row__class muted">—</span>' +
-            '<span class="consensus-row__pct muted">—</span>' +
+            '<div class="consensus-row__top">' +
+              '<div><div class="consensus-row__name">' + meta.name + '</div><div class="consensus-row__file">' + meta.desc + '</div></div>' +
+              '<div class="consensus-row__metrics"><span class="consensus-row__class muted">—</span><span class="consensus-row__pct muted">—</span></div>' +
+            '</div>' +
+            '<div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--empty" style="transform:scaleX(0)"></div></div>' +
           '</div>'
         );
       }).join("");
@@ -203,10 +202,12 @@
     }
 
     const verdicts = keys.map((k) => sampleData.models[k].verdict);
+    const confs = keys.map((k) => parseFloat(sampleData.models[k].confidence) || 0);
     const pneuCount = verdicts.filter((v) => v === "Pneumonia").length;
     const normCount = verdicts.length - pneuCount;
     const majority = pneuCount >= normCount ? "Pneumonia" : "Normal";
     const allAgree = pneuCount === 3 || normCount === 3;
+    const minConf = Math.min(...confs);
 
     if (consensusBadge) {
       if (allAgree) {
@@ -218,80 +219,44 @@
       }
     }
 
+    if (summaryBox && summaryLabel && summaryVerdict && summaryNote) {
+      summaryBox.className = "consensus-summary " + (allAgree ? (majority === "Pneumonia" ? "is-pneu" : "is-normal") : "is-warn");
+      summaryLabel.textContent = allAgree ? "Ketiga model sepakat" : "Kesimpulan mayoritas (2 vs 1)";
+      summaryVerdict.className = "consensus-summary__verdict " + (majority === "Pneumonia" ? "red" : "green");
+      summaryVerdict.textContent = majority;
+      if (allAgree && minConf >= 90) {
+        summaryNote.textContent = "Semua model memprediksi " + majority.toLowerCase() + " dengan keyakinan tinggi (>90%).";
+      } else if (allAgree) {
+        summaryNote.textContent = "Semua model memprediksi " + majority.toLowerCase() + ", namun ada model dengan keyakinan di bawah 90% (" + minConf.toFixed(2) + "%).";
+      } else {
+        summaryNote.textContent = pneuCount + " model memprediksi Pneumonia dan " + normCount + " model Normal. Gunakan rujukan dokter radiologi untuk kepastian.";
+      }
+    }
+
     consensusList.innerHTML = keys.map((key) => {
       const meta = modelMeta[key];
       const res = sampleData.models[key];
+      const pct = Math.max(0, Math.min(100, parseFloat(res.confidence) || 0));
+      const scale = pct > 0 ? Math.max(pct / 100, 0.02) : 0;
+      const isPneu = res.verdict === "Pneumonia";
       const isDiff = !allAgree && res.verdict !== majority;
       const diffBadge = isDiff ? '<span class="consensus-diff">BERBEDA</span>' : "";
+      const clsColor = isPneu ? "red" : "green";
+      const barCls = isPneu ? "consensus-bar__fill--pneu" : "consensus-bar__fill--norm";
       return (
         '<div class="consensus-row">' +
-          '<div><div class="consensus-row__name">' + meta.name + diffBadge + '</div><div class="consensus-row__file">' + meta.desc + '</div></div>' +
-          '<span class="consensus-row__class ' + (res.verdict === "Pneumonia" ? "red" : "green") + '">' + res.verdict + '</span>' +
-          '<span class="consensus-row__pct">' + res.confidence + '</span>' +
+          '<div class="consensus-row__top">' +
+            '<div><div class="consensus-row__name">' + meta.name + diffBadge + '</div><div class="consensus-row__file">' + meta.desc + '</div></div>' +
+            '<div class="consensus-row__metrics"><span class="consensus-row__class ' + clsColor + '">' + res.verdict + '</span><span class="consensus-row__pct">' + res.confidence + '</span></div>' +
+          '</div>' +
+          '<div class="consensus-bar"><div class="consensus-bar__fill ' + barCls + '" style="transform:scaleX(' + scale.toFixed(4) + ')"></div></div>' +
         '</div>'
       );
     }).join("");
   }
 
   function renderResult() {
-    if (!resultStamp) return;
-    const meta = modelMeta[selectedModel];
-    const sampleData = sampleResults[selectedSample];
-
-    if (viewerCaption) {
-      viewerCaption.textContent = "Foto rontgen dada (resolusi " + meta.inputSize + " piksel)";
-    }
-
-    renderConsensus(sampleData);
-
-    if (!sampleData) {
-      resultModel.textContent = meta.name;
-      resultStamp.textContent = "Belum diuji";
-      resultStamp.classList.remove("is-normal");
-      resultStamp.classList.add("is-empty");
-      resultConfidence.textContent = "Foto unggahan belum diproses model";
-      if (gaugeValue) gaugeValue.textContent = "—";
-      if (gaugeArc) {
-        gaugeArc.style.strokeDashoffset = "100";
-        gaugeArc.style.stroke = "var(--muted)";
-      }
-      if (confBadge) {
-        confBadge.className = "conf-pill conf-pill--empty";
-        confBadge.textContent = "Menunggu inferensi";
-      }
-      probPneu.textContent = "—";
-      probNormal.textContent = "—";
-      probBar.style.transform = "scaleX(0)";
-      probNormalBar.style.transform = "scaleX(0)";
-      return;
-    }
-
-    const data = sampleData.models[selectedModel];
-    const pctNum = parseFloat(data.confidence);
-    const band = getConfidenceBand(pctNum, data.verdict);
-
-    resultModel.textContent = meta.name;
-    resultStamp.textContent = data.verdict;
-    resultStamp.classList.toggle("is-normal", data.verdict === "Normal");
-    resultStamp.classList.remove("is-empty");
-    resultConfidence.textContent = data.confidence;
-
-    if (gaugeValue) gaugeValue.textContent = pctNum.toFixed(1) + "%";
-    if (gaugeArc) {
-      gaugeArc.style.strokeDashoffset = String(Math.max(0, 100 - pctNum));
-      gaugeArc.style.stroke = band.stroke;
-    }
-    if (confBadge) {
-      confBadge.className = "conf-pill " + band.cls;
-      confBadge.textContent = band.text;
-    }
-
-    const pneuPct = parseFloat(data.pneumonia) / 100;
-    const normPct = parseFloat(data.normal) / 100;
-    probPneu.textContent = data.pneumonia;
-    probNormal.textContent = data.normal;
-    probBar.style.transform = "scaleX(" + (pneuPct > 0 ? Math.max(pneuPct, 0.02) : 0) + ")";
-    probNormalBar.style.transform = "scaleX(" + (normPct > 0 ? Math.max(normPct, 0.02) : 0) + ")";
+    renderConsensus(sampleResults[selectedSample]);
   }
 
   function runWithScan(callback) {
@@ -310,18 +275,6 @@
       callback();
     }, 420);
   }
-
-  tabButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      selectedModel = button.dataset.model;
-      tabButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      runWithScan(renderResult);
-    });
-  });
 
   const viewerImage = document.getElementById("viewer-image");
   const viewerFile = document.getElementById("viewer-file");

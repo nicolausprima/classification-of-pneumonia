@@ -42,17 +42,17 @@
       <div class="demo-section__head">
         <div>
           <h2>Konsol diagnosis foto rontgen</h2>
-          <p>Pilih model dan foto sampel untuk membandingkan prediksi, gauge keyakinan, serta kesepakatan tiga model.</p>
+          <p>Pilih foto sampel atau unggah rontgen untuk membandingkan prediksi, keyakinan, serta Recall tiga model.</p>
         </div>
         <span class="demo-section__no">01</span>
       </div>
       <div class="demo-section__body">
         <div class="card engine-bar" style="margin-bottom:24px">
-          <span class="engine-bar__label">Pilih model:</span>
-          <div class="model-tabs" role="tablist" aria-label="Pilih model">
-            <button class="model-tabs__btn is-active" type="button" data-model="yolo" role="tab" aria-selected="true">YOLOv8-cls (90.87%)</button>
-            <button class="model-tabs__btn" type="button" data-model="resnet" role="tab" aria-selected="false">ResNet50 (87.50%)</button>
-            <button class="model-tabs__btn" type="button" data-model="cnn" role="tab" aria-selected="false">Custom CNN (83.01%)</button>
+          <span class="engine-bar__label">Model aktif:</span>
+          <div class="engine-models" aria-label="Daftar model aktif">
+            <span class="engine-chip">YOLOv8-cls (Akurasi 90.87%)</span>
+            <span class="engine-chip">ResNet50 (Akurasi 87.50%)</span>
+            <span class="engine-chip">Custom CNN (Akurasi 83.01%)</span>
           </div>
           <div class="ai-status" id="ai-status" aria-live="polite">
             <span id="ai-status-text">Model siap</span>
@@ -69,7 +69,7 @@
                 <div class="viewer__spinner"></div>
                 <span>Menganalisis citra X-ray…</span>
               </div>
-              <p class="viewer__caption" id="viewer-caption">Foto rontgen dada (resolusi 160x160 piksel)</p>
+              <p class="viewer__caption" id="viewer-caption">Foto rontgen dada (160x160 YOLOv8-cls, 150x150 ResNet50 &amp; Custom CNN)</p>
             </div>
             <p class="viewer__samples-title">Carousel sampel uji (4 kasus nyata dari himpunan uji)</p>
             <div class="viewer__samples viewer__samples--carousel" aria-label="Carousel sampel uji">
@@ -94,68 +94,71 @@
             <button class="viewer__upload" id="viewer-upload" type="button">Pilih foto rontgen lain (.jpeg / .png)</button>
           </article>
 
-          <div class="stack">
-            <article class="card pad result-card" id="result-card">
-              <div class="result__head">
-                <p class="result__label">Hasil klasifikasi <span id="result-model">YOLOv8-cls</span></p>
-                <span class="conf-pill conf-pill--high" id="conf-badge">Keyakinan tinggi (&gt;90%)</span>
+          <article class="card pad consensus-card" id="consensus-card">
+            <div class="card-head--split">
+              <div>
+                <h3 class="card__title">Hasil diagnosis tiga model</h3>
+                <p class="card__sub">Perbandingan prediksi, keyakinan, dan rekam Recall tiap model</p>
               </div>
+              <span class="consensus-badge consensus-badge--agree" id="consensus-badge">3/3 Model Sepakat</span>
+            </div>
 
-              <div class="gauge-layout">
-                <div class="gauge-wrap">
-                  <svg class="gauge" viewBox="0 0 220 126" role="img" aria-label="Meteran keyakinan model">
-                    <path class="gauge__track" d="M 22 108 A 88 88 0 0 1 198 108"></path>
-                    <path class="gauge__fill" id="gauge-arc" d="M 22 108 A 88 88 0 0 1 198 108" pathLength="100"></path>
-                  </svg>
-                  <div class="gauge__center">
-                    <span class="gauge__value mono" id="gauge-value">100.0%</span>
-                    <span class="gauge__verdict" id="result-stamp">Pneumonia</span>
-                  </div>
-                  <div class="gauge__scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
-                </div>
+            <div class="consensus-summary is-pneu" id="consensus-summary-box">
+              <div class="consensus-summary__head">
+                <span class="consensus-summary__eyebrow" id="consensus-summary-label">Kesimpulan mayoritas</span>
+                <strong class="consensus-summary__verdict red" id="consensus-verdict">Pneumonia</strong>
+              </div>
+              <p class="consensus-summary__note" id="consensus-verdict-note">Ketiga model sepakat mendeteksi pola pneumonia dengan keyakinan tinggi (&gt;90%).</p>
+            </div>
 
-                <div class="gauge-bars">
-                  <p class="result__confidence">Keyakinan model: <span class="mono" id="result-confidence">100.00%</span></p>
-                  <div class="prob-row">
-                    <div class="prob-row__head"><span>Pneumonia</span><span class="mono red" id="prob-pneu">100.00%</span></div>
-                    <div class="prob-track prob-track--pneu"><div class="prob-fill prob-fill--pneu" id="prob-bar" style="transform:scaleX(1)"></div></div>
+            <div class="consensus-list" id="consensus-list">
+              <div class="consensus-row">
+                <div class="consensus-row__top">
+                  <div>
+                    <div class="consensus-row__name">YOLOv8-cls</div>
+                    <div class="consensus-row__file">Recall Pneumonia 99.23%, Recall Normal 76.92%</div>
                   </div>
-                  <div class="prob-row">
-                    <div class="prob-row__head"><span>Normal</span><span class="mono muted" id="prob-normal">0.00%</span></div>
-                    <div class="prob-track prob-track--norm"><div class="prob-fill prob-fill--norm" id="prob-normal-bar" style="transform:scaleX(0)"></div></div>
+                  <div class="consensus-row__metrics">
+                    <span class="consensus-row__class red">Pneumonia</span>
+                    <span class="consensus-row__pct">100.00%</span>
                   </div>
-                  <p class="conf-legend">Kode warna: &lt;70% Kuning, 70% s.d. 90% Hijau, &gt;90% Merah</p>
                 </div>
+                <div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--pneu" style="transform:scaleX(1)"></div></div>
               </div>
-            </article>
+              <div class="consensus-row">
+                <div class="consensus-row__top">
+                  <div>
+                    <div class="consensus-row__name">ResNet50</div>
+                    <div class="consensus-row__file">Recall Pneumonia 99.49%, Recall Normal 67.52%</div>
+                  </div>
+                  <div class="consensus-row__metrics">
+                    <span class="consensus-row__class red">Pneumonia</span>
+                    <span class="consensus-row__pct">99.89%</span>
+                  </div>
+                </div>
+                <div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--pneu" style="transform:scaleX(0.9989)"></div></div>
+              </div>
+              <div class="consensus-row">
+                <div class="consensus-row__top">
+                  <div>
+                    <div class="consensus-row__name">Custom CNN</div>
+                    <div class="consensus-row__file">Recall Pneumonia 95.13%, Recall Normal 62.82%</div>
+                  </div>
+                  <div class="consensus-row__metrics">
+                    <span class="consensus-row__class red">Pneumonia</span>
+                    <span class="consensus-row__pct">93.42%</span>
+                  </div>
+                </div>
+                <div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--pneu" style="transform:scaleX(0.9342)"></div></div>
+              </div>
+            </div>
 
-            <article class="card pad">
-              <div class="card-head--split">
-                <div>
-                  <h3 class="card__title">Perbandingan tiga model</h3>
-                  <p class="card__sub">Hasil prediksi masing-masing model pada foto ini</p>
-                </div>
-                <span class="consensus-badge consensus-badge--agree" id="consensus-badge">3/3 Model Sepakat</span>
-              </div>
-              <div class="consensus-list" id="consensus-list">
-                <div class="consensus-row">
-                  <div><div class="consensus-row__name">YOLOv8-cls</div><div class="consensus-row__file">Model terpilih</div></div>
-                  <span class="consensus-row__class red">Pneumonia</span>
-                  <span class="consensus-row__pct">100.00%</span>
-                </div>
-                <div class="consensus-row">
-                  <div><div class="consensus-row__name">ResNet50</div><div class="consensus-row__file">Model pralatih</div></div>
-                  <span class="consensus-row__class green">Pneumonia</span>
-                  <span class="consensus-row__pct">99.89%</span>
-                </div>
-                <div class="consensus-row">
-                  <div><div class="consensus-row__name">Custom CNN</div><div class="consensus-row__file">Model buatan sendiri</div></div>
-                  <span class="consensus-row__class slate">Pneumonia</span>
-                  <span class="consensus-row__pct">93.42%</span>
-                </div>
-              </div>
-            </article>
-          </div>
+            <div class="consensus-notes">
+              <h4 class="consensus-notes__title">Keterangan Recall dan panduan baca</h4>
+              <p><strong>Recall (Sensitivitas):</strong> Seberapa banyak kasus nyata yang berhasil ditangkap model tanpa terlewat. Ketiga model mencatat Recall Pneumonia 95.13% sampai 99.49% pada 390 foto uji pneumonia.</p>
+              <p><strong>Keyakinan dan kesepakatan:</strong> Nilai &lt;70% berarti keyakinan sedang, 70% s.d. 90% baik, dan &gt;90% tinggi. Jika status Tidak Sepakat (2 vs 1), pemeriksaan oleh dokter tetap menjadi rujukan utama.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -172,9 +175,9 @@
       <div class="demo-section__body">
         <div class="card kpi-strip" style="margin-bottom:24px">
           <div class="kpi"><p class="kpi__label">Akurasi uji YOLOv8-cls</p><p class="kpi__value red">90.87%</p><p class="kpi__note">567 dari 624 tebakan tepat</p></div>
-          <div class="kpi"><p class="kpi__label">Sensitivitas pneumonia</p><p class="kpi__value">99.23%</p><p class="kpi__note">387 tepat, 3 kasus terlewat</p></div>
+          <div class="kpi"><p class="kpi__label">Recall Pneumonia (YOLOv8)</p><p class="kpi__value">99.23%</p><p class="kpi__note">387 tepat, 3 kasus terlewat</p></div>
           <div class="kpi"><p class="kpi__label">Total foto rontgen</p><p class="kpi__value">5,856</p><p class="kpi__note">4,468 latih, 764 validasi, 624 uji</p></div>
-          <div class="kpi"><p class="kpi__label">Ketepatan foto normal</p><p class="kpi__value">76.92%</p><p class="kpi__note">180 dari 234 foto normal benar</p></div>
+          <div class="kpi"><p class="kpi__label">Recall Normal (YOLOv8)</p><p class="kpi__value">76.92%</p><p class="kpi__note">180 dari 234 foto normal benar</p></div>
         </div>
 
         <div class="grid-2 grid-2--even" style="margin-bottom:24px">
@@ -182,7 +185,7 @@
             <div class="card-head--split">
               <div>
                 <h3 class="card__title">Perbandingan performa tiga model</h3>
-                <p class="card__sub">Skor pada 624 foto uji (dalam persen)</p>
+                <p class="card__sub">Skor metrik pada 624 foto uji (dalam persen)</p>
               </div>
               <div class="legend legend--inline">
                 <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls</span>
@@ -213,7 +216,7 @@
                     <div class="bench-bar" style="height:76.9%;background:var(--red)"><span>76.9</span></div>
                     <div class="bench-bar" style="height:67.5%;background:var(--green)"><span>67.5</span></div>
                     <div class="bench-bar" style="height:62.8%;background:var(--slate)"><span>62.8</span></div>
-                  </div><p class="bench-group__label">Sensitivitas</p></div>
+                  </div><p class="bench-group__label">Recall</p></div>
                   <div class="bench-group"><div class="bench-bars">
                     <div class="bench-bar" style="height:86.3%;background:var(--red)"><span>86.3</span></div>
                     <div class="bench-bar" style="height:80.2%;background:var(--green)"><span>80.2</span></div>
@@ -222,7 +225,7 @@
                 </div>
               </div>
             </div>
-            <p class="bench-foot">YOLOv8-cls meraih sensitivitas normal tertinggi (76.92%), diikuti ResNet50 (67.52%) dan Custom CNN (62.82%).</p>
+            <p class="bench-foot">Recall Normal tertinggi diraih YOLOv8-cls (76.92%), ResNet50 (67.52%), dan Custom CNN (62.82%). Recall Pneumonia masing-masing 99.23%, 99.49%, dan 95.13%.</p>
           </article>
 
           <article class="card pad">
@@ -238,7 +241,7 @@
               </div>
             </div>
             <div class="radar-wrap">
-              <svg class="radar-svg" viewBox="0 0 360 300" role="img" aria-label="Radar chart perbandingan Akurasi, Presisi, Sensitivitas, dan F1-Score">
+              <svg class="radar-svg" viewBox="0 0 360 300" role="img" aria-label="Radar chart perbandingan Akurasi, Presisi, Recall, dan F1-Score">
                 <!-- Concentric diamond grid (25%, 50%, 75%, 100%) -->
                 <polygon class="radar-grid" points="180,50 282,152 180,254 78,152"></polygon>
                 <polygon class="radar-grid" points="180,75.5 256.5,152 180,228.5 103.5,152"></polygon>
@@ -256,7 +259,7 @@
 
                 <text class="radar-label" x="180" y="34" text-anchor="middle">Akurasi</text>
                 <text class="radar-label" x="292" y="156" text-anchor="start">Presisi</text>
-                <text class="radar-label" x="180" y="274" text-anchor="middle">Sensitivitas</text>
+                <text class="radar-label" x="180" y="274" text-anchor="middle">Recall</text>
                 <text class="radar-label" x="68" y="156" text-anchor="end">F1-Score</text>
               </svg>
             </div>
@@ -264,23 +267,24 @@
           </article>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2 grid-2--even">
           <article class="card pad">
             <h3 class="card__title">Ringkasan evaluasi seluruh model</h3>
-            <p class="card__sub" style="margin-bottom:24px">Perbandingan hasil pengujian pada 624 foto baru.</p>
-            <table class="demo-table">
-              <thead><tr><th>Model</th><th>Akurasi</th><th>Presisi</th><th>Sensitivitas</th><th>F1-Score</th><th>Status</th></tr></thead>
+            <p class="card__sub">Perbandingan akurasi, presisi, Recall, dan F1-Score pada 624 foto uji.</p>
+            <table class="demo-table demo-table--eval">
+              <thead><tr><th>Model</th><th>Akurasi</th><th>Presisi</th><th>Recall Pneu</th><th>Recall Norm</th><th>F1-Score</th></tr></thead>
               <tbody>
-                <tr><td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Terbaik, 10 epoch</div></td><td class="red"><strong>90.87%</strong></td><td>98.36%</td><td class="green"><strong>76.92%</strong></td><td>86.33%</td><td class="red">Terpilih</td></tr>
-                <tr><td><div class="model-name">ResNet50</div><div class="model-sub">Pralatih, 12 epoch</div></td><td><strong>87.50%</strong></td><td>98.75%</td><td class="green">67.52%</td><td><strong>80.20%</strong></td><td class="muted">Pembanding</td></tr>
-                <tr><td><div class="model-name">Custom CNN</div><div class="model-sub">Buatan sendiri, 12 epoch</div></td><td><strong>83.01%</strong></td><td>88.55%</td><td class="warn">62.82%</td><td><strong>73.50%</strong></td><td class="muted">Dasar</td></tr>
+                <tr><td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Terpilih, 10 epoch</div></td><td class="red"><strong>90.87%</strong></td><td>98.36%</td><td><strong>99.23%</strong></td><td class="green"><strong>76.92%</strong></td><td>86.33%</td></tr>
+                <tr><td><div class="model-name">ResNet50</div><div class="model-sub">Pralatih, 12 epoch</div></td><td><strong>87.50%</strong></td><td>98.75%</td><td><strong>99.49%</strong></td><td class="green">67.52%</td><td><strong>80.20%</strong></td></tr>
+                <tr><td><div class="model-name">Custom CNN</div><div class="model-sub">Buatan sendiri, 12 epoch</div></td><td><strong>83.01%</strong></td><td>88.55%</td><td><strong>95.13%</strong></td><td class="warn">62.82%</td><td><strong>73.50%</strong></td></tr>
               </tbody>
             </table>
+            <p class="card__foot">Recall Pneu: kasus pneumonia tertangkap (dari 390 foto). Recall Norm: foto normal benar (dari 234 foto).</p>
           </article>
 
           <article class="card pad">
             <h3 class="card__title">Matriks hasil YOLOv8-cls</h3>
-            <p class="card__sub">Sebaran prediksi terhadap label dokter (624 foto)</p>
+            <p class="card__sub">Sebaran prediksi terhadap label dokter (624 foto uji)</p>
             <div class="matrix">
               <div></div>
               <div class="matrix__head">Prediksi pneumonia</div>
@@ -292,7 +296,7 @@
               <div class="matrix__cell" style="background:var(--fc-amber-soft);color:var(--amber-dark)"><b>54</b><small>Salah duga pneumonia</small></div>
               <div class="matrix__cell" style="background:var(--fc-green-soft);color:var(--green)"><b>180</b><small>Benar normal</small></div>
             </div>
-            <p class="card__foot red">3 dari 390 kasus pneumonia terlewat.</p>
+            <p class="card__foot red">3 dari 390 kasus pneumonia terlewat (Recall Pneumonia 99.23%, Recall Normal 76.92%).</p>
           </article>
         </div>
       </div>
@@ -413,6 +417,6 @@
     </section>
   </main>
 
-  <script src="assets/js/app.js?v=9"></script>
+  <script src="assets/js/app.js?v=10"></script>
 </body>
 </html>
