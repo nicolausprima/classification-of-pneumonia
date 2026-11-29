@@ -260,17 +260,17 @@
   }
 
   function runWithScan(callback) {
-    if (prefersReducedMotion || !viewerPlate || !aiStatus) {
+    if (prefersReducedMotion || !viewerPlate) {
       callback();
       return;
     }
     if (scanTimer) window.clearTimeout(scanTimer);
     viewerPlate.classList.add("is-scanning");
-    aiStatus.classList.add("is-loading");
+    if (aiStatus) aiStatus.classList.add("is-loading");
     if (aiStatusText) aiStatusText.textContent = "Menganalisis citra...";
     scanTimer = window.setTimeout(() => {
       viewerPlate.classList.remove("is-scanning");
-      aiStatus.classList.remove("is-loading");
+      if (aiStatus) aiStatus.classList.remove("is-loading");
       if (aiStatusText) aiStatusText.textContent = "Model siap";
       callback();
     }, 420);
