@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script>document.documentElement.classList.add('js');window.setTimeout(function(){document.documentElement.classList.add('pv-fallback');}, 2500);</script>
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function(){document.documentElement.classList.add('pv-fallback');}, 2500);
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PneumoVision mendeteksi pneumonia pada 5,856 foto X-ray dada dengan tiga model AI.">
   <title>PneumoVision: Deteksi pneumonia dari citra X-ray dada</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=9">
 </head>
 <body>
 
@@ -17,16 +20,16 @@
   <header class="lp-nav">
     <div class="lp-nav__inner">
       <a class="lp-brand" href="index.html" aria-label="PneumoVision, beranda">
-        <svg viewBox="0 0 22 20" fill="none" style="stroke:var(--red)" stroke-width="1.6" aria-hidden="true">
+        <svg viewBox="0 0 22 20" fill="none" style="stroke:var(--brand)" stroke-width="1.6" aria-hidden="true">
           <circle cx="11" cy="10" r="9"></circle>
           <path d="M11 3.5v13M11 8c-2.2-2-5.2-1-5.2 2.1 0 2 2.1 3.2 5.2 4.2M11 8c2.2-2 5.2-1 5.2 2.1 0 2-2.1 3.2-5.2 4.2"></path>
         </svg>
         <span>PneumoVision</span>
       </a>
       <nav class="lp-nav__links" aria-label="Navigasi utama">
+        <a href="#perbandingan">Visual X-Ray</a>
         <a href="#evaluasi">Evaluasi</a>
         <a href="#alur">Alur</a>
-        <a href="demo.html#inferensi">Uji Foto</a>
       </nav>
       <a class="btn btn--light lp-nav__cta" href="demo.html#inferensi">Buka uji</a>
     </div>
@@ -48,9 +51,10 @@
         <article class="report" aria-label="Contoh laporan uji sampel pasien">
           <div class="report__head">
             <div>
-              <h3>Laporan uji sampel #100</h3>
+              <h2>Laporan uji sampel #100</h2>
               <p>Foto rontgen dada pasien pneumonia</p>
             </div>
+            <span class="conf-pill conf-pill--high">Keyakinan tinggi</span>
           </div>
           <div class="report__body">
             <div>
@@ -76,20 +80,105 @@
       </div>
     </section>
 
-    <!-- Key figures -->
+    <!-- Key figures (Animated counters) -->
     <section class="lp-figures" aria-label="Angka utama proyek">
       <div class="lp-figures__inner">
         <div class="lp-figure">
-          <p class="lp-figure__value">5,856</p>
+          <p class="lp-figure__value" data-count="5856" data-decimals="0" data-comma="true">5,856</p>
           <p class="lp-figure__desc">Foto rontgen dada untuk latihan, evaluasi, dan pengujian akhir.</p>
         </div>
         <div class="lp-figure">
-          <p class="lp-figure__value red">90.87%</p>
+          <p class="lp-figure__value red" data-count="90.87" data-decimals="2" data-suffix="%">90.87%</p>
           <p class="lp-figure__desc">Akurasi uji YOLOv8-cls pada 624 foto rontgen baru.</p>
         </div>
         <div class="lp-figure">
-          <p class="lp-figure__value">99.23%</p>
+          <p class="lp-figure__value" data-count="99.23" data-decimals="2" data-suffix="%">99.23%</p>
           <p class="lp-figure__desc">Ketepatan mendeteksi pneumonia, 3 kasus terlewat dari 390.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before/After Interactive X-ray Comparison -->
+    <section class="lp-compare" id="perbandingan">
+      <div class="lp-compare__inner">
+        <div class="lp-compare__copy">
+          <h2>Perbedaan paru-paru normal dan pneumonia.</h2>
+          <p>Geser pembanding di samping untuk melihat perbedaan kejernihan rongga paru pada foto rontgen asli.</p>
+          <div class="compare-legend">
+            <div class="compare-legend__item">
+              <span class="compare-dot compare-dot--green"></span>
+              <div>
+                <strong>Paru Normal (#01)</strong>
+                <p>Lapang paru tampak gelap merata tanpa bercak putih pekat; batas diafragma terlihat tegas.</p>
+              </div>
+            </div>
+            <div class="compare-legend__item">
+              <span class="compare-dot compare-dot--red"></span>
+              <div>
+                <strong>Pneumonia (#100)</strong>
+                <p>Tampak kabut atau bercak putih opak (infiltrat) akibat penumpukan cairan di alveolus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-stage" id="compare-stage">
+          <img class="compare-stage__img compare-stage__img--after" src="assets/img/sample-pneumonia.jpeg" alt="Foto rontgen dada pneumonia">
+          <div class="compare-stage__before" id="compare-before">
+            <img class="compare-stage__img" src="assets/img/sample-normal.jpeg" alt="Foto rontgen dada normal">
+          </div>
+          <span class="compare-tag compare-tag--left">Normal</span>
+          <span class="compare-tag compare-tag--right">Pneumonia</span>
+          <div class="compare-divider" id="compare-divider" aria-hidden="true">
+            <span class="compare-handle">&#8596;</span>
+          </div>
+          <input class="compare-range" id="compare-range" type="range" min="10" max="90" value="50" aria-label="Geser pembanding foto rontgen normal dan pneumonia">
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Explainer: Apa itu Pneumonia? -->
+    <section class="lp-explainer" id="tentang-pneumonia">
+      <div class="lp-explainer__inner">
+        <div class="lp-explainer__head">
+          <h2>Apa itu pneumonia?</h2>
+          <p>Ringkasan singkat bagi pembaca umum sebelum melihat metrik pengujian model AI.</p>
+        </div>
+        <div class="explainer-grid">
+          <article class="explainer-card">
+            <div class="explainer-card__head">
+              <div class="explainer-card__icon explainer-card__icon--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 4v7m0 0c-2.5-2-6-1-6 2.8 0 2.7 2.4 4.2 6 5.2m0-8c2.5-2 6-1 6 2.8 0 2.7-2.4 4.2-6 5.2"></path>
+                </svg>
+              </div>
+              <h3>Penyebab Infeksi</h3>
+            </div>
+            <p>Infeksi bakteri, virus, atau jamur memicu peradangan pada kantong udara (alveolus) di dalam paru-paru.</p>
+          </article>
+          <article class="explainer-card">
+            <div class="explainer-card__head">
+              <div class="explainer-card__icon explainer-card__icon--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <path d="M9 12h6M12 9v6"></path>
+                </svg>
+              </div>
+              <h3>Tanda pada Rontgen</h3>
+            </div>
+            <p>Cairan di alveolus menyerap lebih banyak sinar-X, sehingga muncul area berkabut atau bercak putih pada foto dada.</p>
+          </article>
+          <article class="explainer-card explainer-card--accent">
+            <div class="explainer-card__head">
+              <div class="explainer-card__icon explainer-card__icon--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 12h4l2.5-5 3 10 2.5-5H20"></path>
+                </svg>
+              </div>
+              <h3>Peran Skrining AI</h3>
+            </div>
+            <p>Model membantu skrining awal foto rontgen secara konsisten sebagai pendukung sebelum evaluasi dokter radiologi.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -100,36 +189,61 @@
         <div>
           <h2>Tiga model pada satu himpunan uji.</h2>
           <p class="lp-benchmark__lead">Ketiga model diuji pada 624 foto rontgen baru yang sama dengan pemisahan data berbasis pasien.</p>
-          <p class="lp-benchmark__note">YOLOv8-cls mencatat akurasi tertinggi (90.87%), sedangkan ResNet50 dan Custom CNN jauh lebih seimbang setelah memakai augmentasi.</p>
+          <p class="lp-benchmark__note">YOLOv8-cls mencatat akurasi tertinggi (90.87%), sedangkan ResNet50 dan Custom CNN jauh lebih seimbang setelah memakai augmentasi. Arahkan kursor ke ikon <strong>?</strong> untuk arti tiap metrik.</p>
         </div>
         <table class="metric-table">
           <thead>
             <tr>
               <th scope="col">Model</th>
-              <th scope="col">Akurasi</th>
-              <th scope="col">Presisi</th>
-              <th scope="col">Sensitivitas</th>
-              <th scope="col">F1-Score</th>
+              <th scope="col">
+                <span class="th-tip">Akurasi
+                  <button type="button" class="metric-tip" aria-label="Penjelasan Akurasi" data-tooltip="Persentase tebakan benar (pneumonia maupun normal) dari seluruh 624 foto uji.">?</button>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="th-tip">Presisi
+                  <button type="button" class="metric-tip" aria-label="Penjelasan Presisi" data-tooltip="Dari foto yang ditebak normal/positif, seberapa tepat prediksinya tidak meleset.">?</button>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="th-tip">Sensitivitas
+                  <button type="button" class="metric-tip" aria-label="Penjelasan Sensitivitas" data-tooltip="Kemampuan model menangkap kasus pada kelas target (normal pada metrik tabel ini).">?</button>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="th-tip">F1-Score
+                  <button type="button" class="metric-tip" aria-label="Penjelasan F1-Score" data-tooltip="Nilai keseimbangan antara presisi dan sensitivitas dalam satu angka.">?</button>
+                </span>
+              </th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Model terbaik</div></td>
-              <td class="highlight">90.87%</td>
+              <td class="highlight">
+                90.87%
+                <div class="mini-bar" aria-hidden="true"><span style="width:90.87%;background:var(--brand)"></span></div>
+              </td>
               <td>98.36%</td>
               <td class="good">76.92%</td>
               <td>86.33%</td>
             </tr>
             <tr>
               <td><div class="model-name">ResNet50</div><div class="model-sub">Model pralatih</div></td>
-              <td>87.50%</td>
+              <td>
+                87.50%
+                <div class="mini-bar" aria-hidden="true"><span style="width:87.50%;background:var(--green-fill)"></span></div>
+              </td>
               <td>98.75%</td>
               <td class="good">67.52%</td>
               <td>80.20%</td>
             </tr>
             <tr>
               <td><div class="model-name">Custom CNN</div><div class="model-sub">Model buatan sendiri</div></td>
-              <td>83.01%</td>
+              <td>
+                83.01%
+                <div class="mini-bar" aria-hidden="true"><span style="width:83.01%;background:var(--slate)"></span></div>
+              </td>
               <td>88.55%</td>
               <td class="warn">62.82%</td>
               <td>73.50%</td>
@@ -175,58 +289,29 @@
         <div class="pipeline-grid">
           <div class="pipeline-step">
             <div class="pipeline-step__rule"></div>
-            <p class="pipeline-step__no">1</p>
-            <h3>Kumpulkan 5,856 foto</h3>
+            <h3 class="pipeline-step__title"><span class="pipeline-step__no">01</span> Kumpulkan 5,856 foto</h3>
             <p class="pipeline-step__desc">Satukan seluruh data rontgen awal agar pembagian data evaluasi lebih merata.</p>
           </div>
           <div class="pipeline-step">
             <div class="pipeline-step__rule"></div>
-            <p class="pipeline-step__no">2</p>
-            <h3>Bagi data per pasien</h3>
+            <h3 class="pipeline-step__title"><span class="pipeline-step__no">02</span> Bagi data per pasien</h3>
             <p class="pipeline-step__desc">Sisihkan 4,468 foto untuk latihan, 764 untuk evaluasi tanpa irisan pasien, dan 624 untuk uji akhir.</p>
           </div>
           <div class="pipeline-step">
             <div class="pipeline-step__rule"></div>
-            <p class="pipeline-step__no">3</p>
-            <h3>Seimbangkan &amp; augmentasi</h3>
+            <h3 class="pipeline-step__title"><span class="pipeline-step__no">03</span> Augmentasi data</h3>
             <p class="pipeline-step__desc">Terapkan bobot kelas dan variasi gambar acak saat latihan agar model tidak sekadar menghafal.</p>
           </div>
           <div class="pipeline-step">
             <div class="pipeline-step__rule"></div>
-            <p class="pipeline-step__no">4</p>
-            <h3>Uji pada konsol</h3>
+            <h3 class="pipeline-step__title"><span class="pipeline-step__no">04</span> Uji pada konsol</h3>
             <p class="pipeline-step__desc">Pilih model dan foto sampel untuk membandingkan hasil prediksi beserta tingkat keyakinannya.</p>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Closing -->
-    <section class="lp-closing">
-      <div class="lp-closing__inner">
-        <div>
-          <h2>Uji foto rontgen di konsol demo.</h2>
-          <p class="lp-closing__desc">Bandingkan prediksi YOLOv8-cls, ResNet50, dan Custom CNN pada foto sampel.</p>
-        </div>
-        <a class="btn btn--dark" href="demo.html#inferensi">Buka konsol uji</a>
-      </div>
-    </section>
   </main>
 
-  <footer class="lp-footer">
-    <div class="lp-footer__inner">
-      <div>
-        <p class="lp-footer__mast">PneumoVision</p>
-        <p class="lp-footer__sub">Proyek UAS Neuro Computing. Deteksi pneumonia dari foto rontgen dada.</p>
-      </div>
-      <nav class="lp-footer__links" aria-label="Navigasi halaman">
-        <a href="demo.html#inferensi">Konsol uji</a>
-        <a href="demo.html#evaluasi">Evaluasi model</a>
-        <a href="demo.html#pelatihan">Kurva pelatihan</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="assets/js/app.js?v=5"></script>
+  <script src="assets/js/app.js?v=9"></script>
 </body>
 </html>
