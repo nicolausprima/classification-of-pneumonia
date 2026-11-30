@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=9">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
 </head>
 <body>
 
@@ -259,14 +259,16 @@
           <article class="card pad">
             <h3 class="card__title">Ringkasan evaluasi seluruh model</h3>
             <p class="card__sub">Perbandingan akurasi, presisi, Recall, dan F1-Score pada 624 foto uji.</p>
-            <table class="demo-table demo-table--eval">
-              <thead><tr><th>Model</th><th>Akurasi</th><th>Presisi</th><th>Recall Pneu</th><th>Recall Norm</th><th>F1-Score</th></tr></thead>
-              <tbody>
-                <tr><td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Terpilih, 10 epoch</div></td><td class="red"><strong>90.87%</strong></td><td>98.36%</td><td><strong>99.23%</strong></td><td class="green"><strong>76.92%</strong></td><td>86.33%</td></tr>
-                <tr><td><div class="model-name">ResNet50</div><div class="model-sub">Pralatih, 12 epoch</div></td><td><strong>87.50%</strong></td><td>98.75%</td><td><strong>99.49%</strong></td><td class="green">67.52%</td><td><strong>80.20%</strong></td></tr>
-                <tr><td><div class="model-name">Custom CNN</div><div class="model-sub">Buatan sendiri, 12 epoch</div></td><td><strong>83.01%</strong></td><td>88.55%</td><td><strong>95.13%</strong></td><td class="warn">62.82%</td><td><strong>73.50%</strong></td></tr>
-              </tbody>
-            </table>
+            <div class="table-wrap">
+              <table class="demo-table demo-table--eval">
+                <thead><tr><th>Model</th><th>Akurasi</th><th>Presisi</th><th>Recall Pneu</th><th>Recall Norm</th><th>F1-Score</th></tr></thead>
+                <tbody>
+                  <tr><td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Terpilih, 10 epoch</div></td><td class="red"><strong>90.87%</strong></td><td>98.36%</td><td><strong>99.23%</strong></td><td class="green"><strong>76.92%</strong></td><td>86.33%</td></tr>
+                  <tr><td><div class="model-name">ResNet50</div><div class="model-sub">Pralatih, 12 epoch</div></td><td><strong>87.50%</strong></td><td>98.75%</td><td><strong>99.49%</strong></td><td class="green">67.52%</td><td><strong>80.20%</strong></td></tr>
+                  <tr><td><div class="model-name">Custom CNN</div><div class="model-sub">Buatan sendiri, 12 epoch</div></td><td><strong>83.01%</strong></td><td>88.55%</td><td><strong>95.13%</strong></td><td class="warn">62.82%</td><td><strong>73.50%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
             <p class="card__foot">Recall Pneu: kasus pneumonia tertangkap (dari 390 foto). Recall Norm: foto normal benar (dari 234 foto).</p>
           </article>
 
