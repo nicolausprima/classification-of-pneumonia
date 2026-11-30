@@ -70,10 +70,10 @@ def load_raw_images(data_dir, img_size=150, labels=DEFAULT_LABELS):
 
 
 def import_and_prepare_dataset(dataset_dir='dataset', output_npz='dataset/preprocessed_data.npz',
-                               img_size=150, n_splits=7, random_state=42):
+                               img_size=150, n_splits_test=9, n_splits_val=7, random_state=42):
     """
     Pipeline import data mentah -> normalisasi [0, 1] -> re-split berbasis ID pasien
-    (StratifiedGroupKFold agar 0 pasien bocor antara train & val, test tetap utuh) -> simpan ke .npz
+    (StratifiedGroupKFold 3-arah agar 0 pasien bocor antara train, val, dan test) -> simpan ke .npz
     """
     print(f"Membaca citra mentah dari {dataset_dir}...")
     train_dir = os.path.join(dataset_dir, 'train')
@@ -82,31 +82,33 @@ def import_and_prepare_dataset(dataset_dir='dataset', output_npz='dataset/prepro
 
     x_tr_raw, y_tr_raw, pid_tr_raw, path_tr_raw = load_raw_images(train_dir, img_size=img_size)
     x_va_raw, y_va_raw, pid_va_raw, path_va_raw = load_raw_images(val_dir, img_size=img_size)
-    x_te_raw, y_test,   pid_test,   path_test   = load_raw_images(test_dir, img_size=img_size)
+    x_te_raw, y_te_raw, pid_te_raw, path_te_raw = load_raw_images(test_dir, img_size=img_size)
 
-    # Normalisasi [0, 1] float32 dan reshape channel (N, H, W, 1)
-    x_tr_norm = (x_tr_raw.astype(np.float32) / 255.0).reshape(-1, img_size, img_size, 1)
-    x_va_norm = (x_va_raw.astype(np.float32) / 255.0).reshape(-1, img_size, img_size, 1)
-    x_test    = (x_te_raw.astype(np.float32) / 255.0).reshape(-1, img_size, img_size, 1)
+    # Gabung seluruh split asli (train + val + test), lalu re-split stratified per ID pasien
+    x_all = np.concatenate((x_tr_raw, x_va_raw, x_te_raw), axis=0)
+    x_all = (x_all.astype(np.float32) / 255.0).reshape(-1, img_size, img_size, 1)
+    y_all = np.concatenate((y_tr_raw, y_va_raw, y_te_raw), axis=0)
+    pid_all = np.concatenate((pid_tr_raw, pid_va_raw, pid_te_raw), axis=0)
+    path_all = np.concatenate((path_tr_raw, path_va_raw, path_te_raw), axis=0)
 
-    # Gabung train + val asli, lalu re-split stratified per ID pasien
-    x_all    = np.concatenate((x_tr_norm, x_va_norm), axis=0)
-    y_all    = np.concatenate((y_tr_raw, y_va_raw), axis=0)
-    pid_all  = np.concatenate((pid_tr_raw, pid_va_raw), axis=0)
-    path_all = np.concatenate((path_tr_raw, path_va_raw), axis=0)
+    sgkf_test = StratifiedGroupKFold(n_splits=n_splits_test, shuffle=True, random_state=random_state)
+    tv_idx, test_idx = next(sgkf_test.split(x_all, y_all, groups=pid_all))
 
-    sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
-    train_idx, val_idx = next(sgkf.split(x_all, y_all, groups=pid_all))
+    sgkf_val = StratifiedGroupKFold(n_splits=n_splits_val, shuffle=True, random_state=random_state)
+    tr_rel, va_rel = next(sgkf_val.split(x_all[tv_idx], y_all[tv_idx], groups=pid_all[tv_idx]))
+    train_idx, val_idx = tv_idx[tr_rel], tv_idx[va_rel]
 
-    x_train, x_val       = x_all[train_idx], x_all[val_idx]
-    y_train, y_val       = y_all[train_idx], y_all[val_idx]
-    pid_train, pid_val   = pid_all[train_idx], pid_all[val_idx]
-    path_train, path_val = path_all[train_idx], path_all[val_idx]
+    x_train, x_val, x_test       = x_all[train_idx], x_all[val_idx], x_all[test_idx]
+    y_train, y_val, y_test       = y_all[train_idx], y_all[val_idx], y_all[test_idx]
+    pid_train, pid_val, pid_test = pid_all[train_idx], pid_all[val_idx], pid_all[test_idx]
+    path_train, path_val, path_test = path_all[train_idx], path_all[val_idx], path_all[test_idx]
 
     assert len(set(pid_train) & set(pid_val)) == 0, "Terdeteksi pasien bocor antara train & val!"
+    assert len(set(pid_train) & set(pid_test)) == 0, "Terdeteksi pasien bocor antara train & test!"
+    assert len(set(pid_val) & set(pid_test)) == 0, "Terdeteksi pasien bocor antara val & test!"
     print(f"Selesai! Train: {len(x_train)} ({len(set(pid_train))} pasien), "
           f"Val: {len(x_val)} ({len(set(pid_val))} pasien), "
-          f"Test: {len(x_test)} ({len(set(pid_test))} pasien) | Overlap: 0")
+          f"Test: {len(x_test)} ({len(set(pid_test))} pasien) | Overlap: 0/0/0")
 
     os.makedirs(os.path.dirname(output_npz), exist_ok=True)
     np.savez_compressed(

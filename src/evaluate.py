@@ -45,21 +45,23 @@ def predict_yolo(yolo_model, image_paths, batch_size=32, device=0):
     return np.array(probs_normal), np.array(preds)
 
 
-def compute_metrics(y_true, y_pred, y_prob=None):
+def compute_metrics(y_true, y_pred, y_prob=None, pos_label=0):
     """
-    Hitung metrik evaluasi klasifikasi biner
+    Hitung metrik evaluasi klasifikasi biner dengan pos_label=0 (PNEUMONIA) sebagai kelas positif.
     """
     acc  = accuracy_score(y_true, y_pred)
-    prec = precision_score(y_true, y_pred, zero_division=0)
-    rec  = recall_score(y_true, y_pred, zero_division=0)
-    f1   = f1_score(y_true, y_pred, zero_division=0)
+    prec = precision_score(y_true, y_pred, pos_label=pos_label, zero_division=0)
+    rec  = recall_score(y_true, y_pred, pos_label=pos_label, zero_division=0)
+    f1   = f1_score(y_true, y_pred, pos_label=pos_label, zero_division=0)
+    rec_norm = recall_score(y_true, y_pred, pos_label=1, zero_division=0)
     auc  = roc_auc_score(y_true, y_prob) if y_prob is not None else np.nan
 
     return {
         'Accuracy': acc,
-        'Precision': prec,
-        'Recall': rec,
-        'F1-Score': f1,
+        'Precision (Pneumonia)': prec,
+        'Recall (Pneumonia)': rec,
+        'F1-Score (Pneumonia)': f1,
+        'Recall (Normal)': rec_norm,
         'ROC-AUC': auc
     }
 

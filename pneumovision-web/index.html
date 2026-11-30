@@ -55,9 +55,9 @@
               <p class="report__result-label">Hasil klasifikasi</p>
               <p class="report__stamp">Pneumonia</p>
               <div class="report__models" aria-label="Perbandingan keyakinan tiga model">
-                <div class="report__row"><span>YOLOv8-cls</span><span class="mono red">100.00%</span></div>
-                <div class="report__row"><span>ResNet50</span><span class="mono">99.89%</span></div>
-                <div class="report__row"><span>Custom CNN</span><span class="mono">93.42%</span></div>
+                <div class="report__row"><span>ResNet50</span><span class="mono red">100.00%</span></div>
+                <div class="report__row"><span>YOLOv8-cls</span><span class="mono">98.85%</span></div>
+                <div class="report__row"><span>Custom CNN</span><span class="mono">67.98%</span></div>
               </div>
               <p class="report__consensus">Ketiga model memprediksi kelas yang sama.</p>
             </div>
@@ -74,12 +74,12 @@
           <p class="lp-figure__desc">Foto rontgen dada untuk latihan, evaluasi, dan pengujian akhir.</p>
         </div>
         <div class="lp-figure">
-          <p class="lp-figure__value red" data-count="90.87" data-decimals="2" data-suffix="%">90.87%</p>
-          <p class="lp-figure__desc">Akurasi uji YOLOv8-cls pada 624 foto rontgen baru.</p>
+          <p class="lp-figure__value red" data-count="97.06" data-decimals="2" data-suffix="%">97.06%</p>
+          <p class="lp-figure__desc">Akurasi uji ResNet50 pada 647 foto rontgen baru.</p>
         </div>
         <div class="lp-figure">
-          <p class="lp-figure__value" data-count="99.23" data-decimals="2" data-suffix="%">99.23%</p>
-          <p class="lp-figure__desc">Ketepatan mendeteksi pneumonia, 3 kasus terlewat dari 390.</p>
+          <p class="lp-figure__value" data-count="97.89" data-decimals="2" data-suffix="%">97.89%</p>
+          <p class="lp-figure__desc">Recall pneumonia ResNet50, 10 kasus terlewat dari 474.</p>
         </div>
       </div>
     </section>
@@ -174,8 +174,8 @@
       <div class="lp-benchmark__inner">
         <div>
           <h2>Tiga model pada satu himpunan uji.</h2>
-          <p class="lp-benchmark__lead">Ketiga model diuji pada 624 foto rontgen baru yang sama dengan pemisahan data berbasis pasien.</p>
-          <p class="lp-benchmark__note">YOLOv8-cls mencatat akurasi tertinggi (90.87%), sedangkan ResNet50 dan Custom CNN jauh lebih seimbang setelah memakai augmentasi. Arahkan kursor ke ikon <strong>?</strong> untuk arti tiap metrik.</p>
+          <p class="lp-benchmark__lead">Ketiga model diuji pada 647 foto rontgen baru dengan pemisahan berbasis ID pasien tanpa irisan antar himpunan.</p>
+          <p class="lp-benchmark__note">ResNet50 mencatat akurasi tertinggi (97.06%), diikuti YOLOv8-cls (96.45%) dan Custom CNN (89.95%). Arahkan kursor ke ikon <strong>?</strong> untuk arti tiap metrik.</p>
         </div>
         <table class="metric-table">
           <thead>
@@ -183,56 +183,56 @@
               <th scope="col">Model</th>
               <th scope="col">
                 <span class="th-tip">Akurasi
-                  <button type="button" class="metric-tip" aria-label="Penjelasan Akurasi" data-tooltip="Persentase tebakan benar (pneumonia maupun normal) dari seluruh 624 foto uji.">?</button>
+                  <button type="button" class="metric-tip" aria-label="Penjelasan Akurasi" data-tooltip="Persentase tebakan benar (pneumonia maupun normal) dari seluruh 647 foto uji.">?</button>
                 </span>
               </th>
               <th scope="col">
-                <span class="th-tip">Presisi
-                  <button type="button" class="metric-tip" aria-label="Penjelasan Presisi" data-tooltip="Dari foto yang ditebak normal/positif, seberapa tepat prediksinya tidak meleset.">?</button>
+                <span class="th-tip">Presisi Pneu
+                  <button type="button" class="metric-tip" aria-label="Penjelasan Presisi Pneumonia" data-tooltip="Dari foto yang diprediksi pneumonia, seberapa banyak yang benar-benar pneumonia.">?</button>
                 </span>
               </th>
               <th scope="col">
-                <span class="th-tip">Recall
-                  <button type="button" class="metric-tip" aria-label="Penjelasan Recall" data-tooltip="Sensitivitas (Recall) Normal: persentase kasus normal yang berhasil ditangkap model agar tidak meleset.">?</button>
+                <span class="th-tip">Recall Pneu
+                  <button type="button" class="metric-tip" aria-label="Penjelasan Recall Pneumonia" data-tooltip="Sensitivitas (Recall) Pneumonia: persentase kasus pneumonia yang berhasil ditangkap model agar tidak terlewat.">?</button>
                 </span>
               </th>
               <th scope="col">
                 <span class="th-tip">F1-Score
-                  <button type="button" class="metric-tip" aria-label="Penjelasan F1-Score" data-tooltip="Nilai keseimbangan antara presisi dan sensitivitas dalam satu angka.">?</button>
+                  <button type="button" class="metric-tip" aria-label="Penjelasan F1-Score" data-tooltip="Nilai keseimbangan antara Presisi Pneumonia dan Recall Pneumonia dalam satu angka.">?</button>
                 </span>
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Model terbaik</div></td>
+              <td><div class="model-name">ResNet50</div><div class="model-sub">Model terbaik</div></td>
               <td class="highlight">
-                90.87%
-                <div class="mini-bar" aria-hidden="true"><span style="width:90.87%;background:var(--brand)"></span></div>
+                97.06%
+                <div class="mini-bar" aria-hidden="true"><span style="width:97.06%;background:var(--green-fill)"></span></div>
               </td>
-              <td>98.36%</td>
-              <td class="good">76.92%</td>
-              <td>86.33%</td>
+              <td>98.10%</td>
+              <td class="good">97.89%</td>
+              <td>97.99%</td>
             </tr>
             <tr>
-              <td><div class="model-name">ResNet50</div><div class="model-sub">Model pralatih</div></td>
+              <td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Klasifikasi cepat</div></td>
               <td>
-                87.50%
-                <div class="mini-bar" aria-hidden="true"><span style="width:87.50%;background:var(--green-fill)"></span></div>
+                96.45%
+                <div class="mini-bar" aria-hidden="true"><span style="width:96.45%;background:var(--brand)"></span></div>
               </td>
-              <td>98.75%</td>
-              <td class="good">67.52%</td>
-              <td>80.20%</td>
+              <td>99.13%</td>
+              <td class="good">95.99%</td>
+              <td>97.53%</td>
             </tr>
             <tr>
               <td><div class="model-name">Custom CNN</div><div class="model-sub">Model buatan sendiri</div></td>
               <td>
-                83.01%
-                <div class="mini-bar" aria-hidden="true"><span style="width:83.01%;background:var(--slate)"></span></div>
+                89.95%
+                <div class="mini-bar" aria-hidden="true"><span style="width:89.95%;background:var(--slate)"></span></div>
               </td>
-              <td>88.55%</td>
-              <td class="warn">62.82%</td>
-              <td>73.50%</td>
+              <td>98.35%</td>
+              <td class="warn">87.76%</td>
+              <td>92.75%</td>
             </tr>
           </tbody>
         </table>
@@ -243,25 +243,25 @@
     <section class="lp-clinical" id="clinical">
       <div class="lp-clinical__inner">
         <div class="lp-clinical__copy">
-          <h2>Tiga kasus pneumonia lolos dari pemeriksaan.</h2>
-          <p>Dari 390 foto pasien pneumonia, YOLOv8-cls mendeteksi 387 kasus dengan benar dan melewatkan 3 kasus.</p>
-          <p>Model ini juga mengenali 180 dari 234 foto paru-paru normal dengan tepat.</p>
+          <h2>Sepuluh kasus pneumonia lolos dari pemeriksaan.</h2>
+          <p>Dari 474 foto pasien pneumonia, ResNet50 mendeteksi 464 kasus dengan benar dan melewatkan 10 kasus.</p>
+          <p>Model ini juga mengenali 164 dari 173 foto paru-paru normal dengan tepat.</p>
         </div>
         <div class="clinical-grid">
           <div class="clinical-card clinical-card--green">
-            <p class="clinical-card__value">387</p>
+            <p class="clinical-card__value">464</p>
             <p class="clinical-card__label">Benar pneumonia</p>
           </div>
           <div class="clinical-card clinical-card--red">
-            <p class="clinical-card__value">3</p>
+            <p class="clinical-card__value">10</p>
             <p class="clinical-card__label">Terlewat sebagai normal</p>
           </div>
           <div class="clinical-card clinical-card--amber">
-            <p class="clinical-card__value">54</p>
+            <p class="clinical-card__value">9</p>
             <p class="clinical-card__label">Normal dirujuk cek ulang</p>
           </div>
           <div class="clinical-card clinical-card--dark">
-            <p class="clinical-card__value">180</p>
+            <p class="clinical-card__value">164</p>
             <p class="clinical-card__label">Benar normal</p>
           </div>
         </div>
@@ -281,7 +281,7 @@
           <div class="pipeline-step">
             <div class="pipeline-step__rule"></div>
             <h3 class="pipeline-step__title"><span class="pipeline-step__no">02</span> Bagi data per pasien</h3>
-            <p class="pipeline-step__desc">Sisihkan 4,468 foto untuk latihan, 764 untuk evaluasi tanpa irisan pasien, dan 624 untuk uji akhir.</p>
+            <p class="pipeline-step__desc">Sisihkan 4,478 foto untuk latihan, 731 untuk validasi, dan 647 untuk uji akhir tanpa irisan pasien.</p>
           </div>
           <div class="pipeline-step">
             <div class="pipeline-step__rule"></div>
@@ -298,6 +298,6 @@
     </section>
   </main>
 
-  <script src="assets/js/app.js?v=9"></script>
+  <script src="assets/js/app.js?v=10"></script>
 </body>
 </html>

@@ -106,19 +106,19 @@
     });
   }
 
-  /* Console: recorded predictions from the revised models (verified via src/infer.py) */
+  /* Console: recorded predictions from the leak-free patient-split models (verified via src/web_server.py) */
   const modelMeta = {
     yolo: {
       name: "YOLOv8-cls",
-      desc: "Recall Pneumonia 99.23%, Recall Normal 76.92%"
+      desc: "Recall Pneumonia 95.99%, Recall Normal 97.69%"
     },
     resnet: {
       name: "ResNet50",
-      desc: "Recall Pneumonia 99.49%, Recall Normal 67.52%"
+      desc: "Recall Pneumonia 97.89%, Recall Normal 94.80%"
     },
     cnn: {
       name: "Custom CNN",
-      desc: "Recall Pneumonia 95.13%, Recall Normal 62.82%"
+      desc: "Recall Pneumonia 87.76%, Recall Normal 95.95%"
     }
   };
 
@@ -126,33 +126,33 @@
     pneumonia: {
       summary: "Ketiga model sepakat: Pneumonia",
       models: {
-        yolo: { verdict: "Pneumonia", confidence: "100.00%", pneumonia: "100.00%", normal: "0.00%", traceProb: "Peluang Pneumonia: 100.00%", consensusClass: "red" },
-        resnet: { verdict: "Pneumonia", confidence: "99.89%", pneumonia: "99.89%", normal: "0.11%", traceProb: "Peluang Pneumonia: 99.89%", consensusClass: "green" },
-        cnn: { verdict: "Pneumonia", confidence: "93.42%", pneumonia: "93.42%", normal: "6.58%", traceProb: "Peluang Pneumonia: 93.42%", consensusClass: "slate" }
+        yolo: { verdict: "Pneumonia", confidence: "98.85%", pneumonia: "98.85%", normal: "1.15%", traceProb: "Peluang Pneumonia: 98.85%", consensusClass: "red" },
+        resnet: { verdict: "Pneumonia", confidence: "100.00%", pneumonia: "100.00%", normal: "0.00%", traceProb: "Peluang Pneumonia: 100.00%", consensusClass: "red" },
+        cnn: { verdict: "Pneumonia", confidence: "67.98%", pneumonia: "67.98%", normal: "32.02%", traceProb: "Peluang Pneumonia: 67.98%", consensusClass: "slate" }
       }
     },
     normal: {
       summary: "Ketiga model sepakat: Normal",
       models: {
-        yolo: { verdict: "Normal", confidence: "99.95%", pneumonia: "0.05%", normal: "99.95%", traceProb: "Peluang Normal: 99.95%", consensusClass: "green" },
-        resnet: { verdict: "Normal", confidence: "75.91%", pneumonia: "24.09%", normal: "75.91%", traceProb: "Peluang Normal: 75.91%", consensusClass: "green" },
-        cnn: { verdict: "Normal", confidence: "55.13%", pneumonia: "44.87%", normal: "55.13%", traceProb: "Peluang Normal: 55.13%", consensusClass: "slate" }
+        yolo: { verdict: "Normal", confidence: "99.80%", pneumonia: "0.20%", normal: "99.80%", traceProb: "Peluang Normal: 99.80%", consensusClass: "green" },
+        resnet: { verdict: "Normal", confidence: "100.00%", pneumonia: "0.00%", normal: "100.00%", traceProb: "Peluang Normal: 100.00%", consensusClass: "green" },
+        cnn: { verdict: "Normal", confidence: "94.65%", pneumonia: "5.35%", normal: "94.65%", traceProb: "Peluang Normal: 94.65%", consensusClass: "green" }
       }
     },
     edge_pneumonia: {
       summary: "Model tidak sepakat (2 Pneumonia, 1 Normal)",
       models: {
-        yolo: { verdict: "Pneumonia", confidence: "99.98%", pneumonia: "99.98%", normal: "0.02%", traceProb: "Peluang Pneumonia: 99.98%", consensusClass: "red" },
-        resnet: { verdict: "Pneumonia", confidence: "100.00%", pneumonia: "100.00%", normal: "0.00%", traceProb: "Peluang Pneumonia: 100.00%", consensusClass: "red" },
-        cnn: { verdict: "Normal", confidence: "72.00%", pneumonia: "28.00%", normal: "72.00%", traceProb: "Peluang Normal: 72.00%", consensusClass: "green" }
+        yolo: { verdict: "Pneumonia", confidence: "100.00%", pneumonia: "100.00%", normal: "0.00%", traceProb: "Peluang Pneumonia: 100.00%", consensusClass: "red" },
+        resnet: { verdict: "Pneumonia", confidence: "99.93%", pneumonia: "99.93%", normal: "0.07%", traceProb: "Peluang Pneumonia: 99.93%", consensusClass: "red" },
+        cnn: { verdict: "Normal", confidence: "83.02%", pneumonia: "16.98%", normal: "83.02%", traceProb: "Peluang Normal: 83.02%", consensusClass: "green" }
       }
     },
     edge_normal: {
-      summary: "Model tidak sepakat (1 Normal, 2 Pneumonia)",
+      summary: "Ketiga model sepakat: Normal",
       models: {
-        yolo: { verdict: "Normal", confidence: "93.69%", pneumonia: "6.31%", normal: "93.69%", traceProb: "Peluang Normal: 93.69%", consensusClass: "green" },
-        resnet: { verdict: "Pneumonia", confidence: "69.39%", pneumonia: "69.39%", normal: "30.61%", traceProb: "Peluang Pneumonia: 69.39%", consensusClass: "red" },
-        cnn: { verdict: "Pneumonia", confidence: "83.82%", pneumonia: "83.82%", normal: "16.18%", traceProb: "Peluang Pneumonia: 83.82%", consensusClass: "red" }
+        yolo: { verdict: "Normal", confidence: "91.18%", pneumonia: "8.82%", normal: "91.18%", traceProb: "Peluang Normal: 91.18%", consensusClass: "green" },
+        resnet: { verdict: "Normal", confidence: "98.85%", pneumonia: "1.15%", normal: "98.85%", traceProb: "Peluang Normal: 98.85%", consensusClass: "green" },
+        cnn: { verdict: "Normal", confidence: "86.46%", pneumonia: "13.54%", normal: "86.46%", traceProb: "Peluang Normal: 86.46%", consensusClass: "green" }
       }
     }
   };
@@ -353,6 +353,266 @@
   }
 
   renderResult();
+
+  /* Interactive training & accuracy charts (Section 03) */
+  (function initTrainingCharts() {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs = {}, text = "") => {
+      const node = document.createElementNS(svgNS, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      if (text !== "") node.textContent = text;
+      return node;
+    };
+
+    const epochs12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+    const xAt = (epochIndex, total = 12) => 44 + (epochIndex * (584 - 44)) / (total - 1);
+
+    const lossData = {
+      yolo: {
+        color: "var(--red)",
+        maxY: 3.60,
+        ticks: [3.60, 1.80, 0.00],
+        minorTicks: [2.70, 0.90],
+        bestIndex: 7,
+        bestLabel: "ep 8: 0.0826",
+        pillY: 20,
+        train: [0.3658, 0.2013, 0.1736, 0.1616, 0.1479, 0.1406, 0.1171, 0.1240, 0.1136, 0.0953],
+        val:   [0.1362, 0.1095, 0.0966, 0.4824, 0.1783, 0.1697, 0.1543, 0.0826, 0.1161, 0.1192]
+      },
+      resnet: {
+        color: "var(--green-fill)",
+        maxY: 3.60,
+        ticks: [3.60, 1.80, 0.00],
+        minorTicks: [2.70, 0.90],
+        bestIndex: 10,
+        bestLabel: "ep 11: 0.0878",
+        pillY: 20,
+        train: [0.4178, 0.1950, 0.1566, 0.1612, 0.1189, 0.1178, 0.1045, 0.0891, 0.0699, 0.0548, 0.0527, 0.0492],
+        val:   [0.3069, 0.2086, 0.1441, 0.1195, 0.1001, 0.1712, 0.1313, 0.1489, 0.1032, 0.1047, 0.0878, 0.1224]
+      },
+      cnn: {
+        color: "var(--slate)",
+        maxY: 3.60,
+        ticks: [3.60, 1.80, 0.00],
+        minorTicks: [2.70, 0.90],
+        bestIndex: 7,
+        bestLabel: "ep 8: 0.3186",
+        pillY: 20,
+        train: [0.5182, 0.4233, 0.3723, 0.3577, 0.3296, 0.3183, 0.2977, 0.2594, 0.2507, 0.2555, 0.2464, 0.2298],
+        val:   [3.2585, 0.7068, 0.6030, 0.4255, 0.7093, 0.9843, 0.4882, 0.3186, 0.4485, 0.3930, 0.8855, 0.3509]
+      }
+    };
+
+    const accData = {
+      yolo: {
+        name: "YOLOv8-cls",
+        color: "var(--red)",
+        bestIndex: 7,
+        bestLabel: "ep 8: 96.44%",
+        pillY: 44,
+        val: [94.12, 95.21, 96.03, 82.63, 93.02, 93.16, 93.84, 96.44, 95.90, 95.62]
+      },
+      resnet: {
+        name: "ResNet50",
+        color: "var(--green-fill)",
+        bestIndex: 4,
+        bestLabel: "ep 5: 97.67%",
+        pillY: 44,
+        train: [90.24, 95.24, 95.80, 95.58, 96.92, 96.99, 97.39, 97.79, 98.01, 98.41, 98.41, 98.62],
+        val:   [87.14, 92.89, 95.76, 96.58, 97.67, 94.80, 95.49, 94.94, 96.85, 96.99, 97.40, 96.17]
+      },
+      cnn: {
+        name: "Custom CNN",
+        color: "var(--slate)",
+        bestIndex: 6,
+        bestLabel: "ep 7: 91.93%",
+        pillY: 50,
+        train: [84.55, 88.37, 90.08, 90.06, 91.07, 91.45, 91.96, 92.83, 93.68, 92.68, 93.93, 93.88],
+        val:   [72.91, 86.87, 73.46, 91.79, 85.09, 55.13, 91.93, 88.92, 82.63, 84.40, 63.20, 86.18]
+      }
+    };
+
+    const positionTooltip = (stage, tooltip, xSvg) => {
+      const pct = xSvg / 600;
+      tooltip.hidden = false;
+      if (pct > 0.56) {
+        tooltip.style.left = "auto";
+        tooltip.style.right = `${Math.max(8, (1 - pct) * stage.clientWidth + 12)}px`;
+      } else {
+        tooltip.style.right = "auto";
+        tooltip.style.left = `${Math.max(8, pct * stage.clientWidth + 12)}px`;
+      }
+    };
+
+    const renderMetricPanels = ({
+      data,
+      stagePrefix,
+      svgAttr,
+      maxY,
+      ticks,
+      minorTicks,
+      formatTick,
+      formatVal,
+      bestTag,
+      pillBelow = false
+    }) => {
+      Object.entries(data).forEach(([key, cfg]) => {
+        const svg = document.querySelector(`[${svgAttr}="${key}"]`);
+        const stage = document.querySelector(`[data-chart-stage="${stagePrefix}-${key}"]`);
+        if (!svg || !stage) return;
+        const tooltip = stage.querySelector(".chart-tooltip");
+        const topY = 14;
+        const botY = 82;
+        const yAt = (v) => botY - (v / maxY) * (botY - topY);
+
+        svg.innerHTML = "";
+        minorTicks.forEach((t) => {
+          svg.appendChild(el("line", { class: "grid-line--minor", x1: 44, y1: yAt(t).toFixed(1), x2: 584, y2: yAt(t).toFixed(1) }));
+        });
+        ticks.forEach((t, idx) => {
+          const y = yAt(t).toFixed(1);
+          const tx = maxY === 100 ? (t === 100 ? 6 : (t === 0 ? 18 : 12)) : 4;
+          svg.appendChild(el("line", { class: idx === ticks.length - 1 ? "axis-line" : "grid-line", x1: 44, y1: y, x2: 584, y2: y }));
+          svg.appendChild(el("text", { x: tx, y: (Number(y) + 4).toFixed(1) }, formatTick(t)));
+        });
+
+        const valPoints = cfg.val.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`);
+        if (cfg.train) {
+          const trainPoints = cfg.train.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`);
+          const gapPolygon = [...valPoints, ...trainPoints.slice().reverse()].join(" ");
+          svg.appendChild(el("polygon", { class: "curve-area", points: gapPolygon, style: `fill:${cfg.color}` }));
+          svg.appendChild(el("polyline", { class: "curve--dashed", points: trainPoints.join(" "), style: `stroke:${cfg.color}` }));
+        }
+        svg.appendChild(el("polyline", { points: valPoints.join(" "), style: `stroke:${cfg.color}` }));
+
+        const bestX = xAt(cfg.bestIndex);
+        const bestY = yAt(cfg.val[cfg.bestIndex]);
+        const pillW = 94;
+        const pillX = Math.min(584 - pillW, Math.max(44, bestX - pillW / 2));
+        const pillY = pillBelow ? (cfg.pillY ?? 44) : (key !== "cnn" ? 20 : (cfg.pillY ?? Math.max(2, bestY - 25)));
+        const guideStart = pillBelow ? bestY : pillY + 19;
+        const guideEnd = pillBelow ? pillY : bestY;
+        svg.appendChild(el("line", { class: "curve-guide", x1: bestX.toFixed(1), y1: guideStart.toFixed(1), x2: bestX.toFixed(1), y2: guideEnd.toFixed(1) }));
+
+        const hoverLine = el("line", { class: "curve-hover-line", x1: 44, y1: topY, x2: 44, y2: botY });
+        svg.appendChild(hoverLine);
+
+        const dots = cfg.val.map((v, i) => {
+          const isBest = i === cfg.bestIndex;
+          const dot = el("circle", {
+            class: isBest ? "curve-dot curve-dot--best" : "curve-dot",
+            cx: xAt(i).toFixed(1),
+            cy: yAt(v).toFixed(1),
+            r: isBest ? 4.2 : 2.5,
+            style: `fill:${cfg.color}`
+          });
+          svg.appendChild(dot);
+          return dot;
+        });
+
+        svg.appendChild(el("rect", { class: "curve-callout-bg", x: pillX.toFixed(1), y: pillY.toFixed(1), width: pillW, height: 19, rx: 4 }));
+        svg.appendChild(el("text", {
+          class: "curve-callout-text",
+          x: (pillX + pillW / 2).toFixed(1),
+          y: (pillY + 13).toFixed(1),
+          "text-anchor": "middle",
+          style: `fill:${cfg.color}`
+        }, cfg.bestLabel));
+
+        epochs12.forEach((ep, i) => {
+          svg.appendChild(el("text", { x: xAt(i).toFixed(1), y: 98, "text-anchor": "middle" }, String(ep)));
+        });
+        if (key === "cnn") {
+          svg.appendChild(el("text", { class: "axis-caption", x: 314, y: 112, "text-anchor": "middle" }, "Epoch"));
+        }
+
+        const hoverDotTrain = el("circle", { class: "curve-dot", r: 3.4, opacity: 0, style: `fill:${cfg.color}` });
+        const hoverDotVal = el("circle", { class: "curve-dot curve-dot--best", r: 4.4, opacity: 0, style: `fill:${cfg.color}` });
+        svg.appendChild(hoverDotTrain);
+        svg.appendChild(hoverDotVal);
+
+        const hit = el("rect", { class: "curve-hit", x: 32, y: topY - 6, width: 564, height: botY - topY + 22 });
+        svg.appendChild(hit);
+
+        hit.addEventListener("mousemove", (evt) => {
+          const rect = svg.getBoundingClientRect();
+          const svgX = ((evt.clientX - rect.left) / rect.width) * 600;
+          const idx = Math.max(0, Math.min(11, Math.round(((svgX - 44) / (584 - 44)) * 11)));
+          const x = xAt(idx);
+          hoverLine.setAttribute("x1", x.toFixed(1));
+          hoverLine.setAttribute("x2", x.toFixed(1));
+          hoverLine.classList.add("is-active");
+
+          if (idx < cfg.val.length) {
+            if (cfg.train) {
+              hoverDotTrain.setAttribute("cx", x.toFixed(1));
+              hoverDotTrain.setAttribute("cy", yAt(cfg.train[idx]).toFixed(1));
+              hoverDotTrain.setAttribute("opacity", "0.75");
+            } else {
+              hoverDotTrain.setAttribute("opacity", "0");
+            }
+            hoverDotVal.setAttribute("cx", x.toFixed(1));
+            hoverDotVal.setAttribute("cy", yAt(cfg.val[idx]).toFixed(1));
+            hoverDotVal.setAttribute("opacity", "1");
+            dots.forEach((d, di) => d.setAttribute("r", di === idx ? 4.4 : (di === cfg.bestIndex ? 4.2 : 2.5)));
+            const trainRow = cfg.train
+              ? `<div class="chart-tooltip__row"><span class="chart-tooltip__name"><i class="chart-tooltip__dot" style="background:${cfg.color};opacity:0.45"></i>Latih</span><span>${formatVal(cfg.train[idx])}</span></div>`
+              : "";
+            const gapRow = cfg.train
+              ? `<div class="chart-tooltip__row"><span class="chart-tooltip__name">Selisih</span><span>${formatVal(Math.abs(cfg.val[idx] - cfg.train[idx]))}</span></div>`
+              : "";
+            tooltip.innerHTML =
+              `<div class="chart-tooltip__head">Epoch ${idx + 1}${idx === cfg.bestIndex ? ` · ${bestTag}` : ""}</div>` +
+              `<div class="chart-tooltip__row"><span class="chart-tooltip__name"><i class="chart-tooltip__dot" style="background:${cfg.color}"></i>Validasi</span><span>${formatVal(cfg.val[idx])}</span></div>` +
+              trainRow +
+              gapRow;
+          } else {
+            hoverDotTrain.setAttribute("opacity", "0");
+            hoverDotVal.setAttribute("opacity", "0");
+            dots.forEach((d, di) => d.setAttribute("r", di === cfg.bestIndex ? 4.2 : 2.5));
+            tooltip.innerHTML =
+              `<div class="chart-tooltip__head">Epoch ${idx + 1}</div>` +
+              `<div class="chart-tooltip__row"><span class="chart-tooltip__name">Status</span><span>Selesai di ep 10</span></div>`;
+          }
+          positionTooltip(stage, tooltip, x);
+        });
+
+        hit.addEventListener("mouseleave", () => {
+          hoverLine.classList.remove("is-active");
+          hoverDotTrain.setAttribute("opacity", "0");
+          hoverDotVal.setAttribute("opacity", "0");
+          dots.forEach((d, di) => d.setAttribute("r", di === cfg.bestIndex ? 4.2 : 2.5));
+          tooltip.hidden = true;
+        });
+      });
+    };
+
+    renderMetricPanels({
+      data: lossData,
+      stagePrefix: "loss",
+      svgAttr: "data-loss-chart",
+      maxY: 3.60,
+      ticks: [3.60, 1.80, 0.00],
+      minorTicks: [2.70, 0.90],
+      formatTick: (t) => t.toFixed(2),
+      formatVal: (v) => v.toFixed(4),
+      bestTag: "Terbaik",
+      pillBelow: false
+    });
+
+    renderMetricPanels({
+      data: accData,
+      stagePrefix: "acc",
+      svgAttr: "data-acc-panel",
+      maxY: 100,
+      ticks: [100, 50, 0],
+      minorTicks: [75, 25],
+      formatTick: (t) => `${t}%`,
+      formatVal: (v) => `${v.toFixed(2)}%`,
+      bestTag: "Tertinggi",
+      pillBelow: true
+    });
+  })();
 
   /* Reveal sections and charts as they enter the viewport */
   const revealSelectors = [

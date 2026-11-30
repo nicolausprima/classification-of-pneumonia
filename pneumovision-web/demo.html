@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/styles.css?v=19">
 </head>
 <body>
 
@@ -73,9 +73,9 @@
                 <img src="assets/img/sample-edge-pneumonia.jpeg" alt="">
                 <span>Ambigu #484<small class="warn">Dokter: Pneumonia, 2 vs 1</small></span>
               </button>
-              <button class="sample" type="button" data-sample="edge_normal" data-image="assets/img/sample-edge-normal.jpeg" data-file="Sampel ambigu #015 (IM-0015-0001)">
+              <button class="sample" type="button" data-sample="edge_normal" data-image="assets/img/sample-edge-normal.jpeg" data-file="Sampel uji normal #015 (IM-0015-0001)">
                 <img src="assets/img/sample-edge-normal.jpeg" alt="">
-                <span>Ambigu #015<small class="warn">Dokter: Normal, 1 vs 2</small></span>
+                <span>Normal #015<small class="green">Dokter: Normal, 3 sepakat</small></span>
               </button>
             </div>
             <input type="file" id="viewer-file-input" accept="image/jpeg,image/png" hidden>
@@ -93,10 +93,10 @@
 
             <div class="consensus-summary is-pneu" id="consensus-summary-box">
               <div class="consensus-summary__head">
-                <span class="consensus-summary__eyebrow" id="consensus-summary-label">Kesimpulan mayoritas</span>
+                <span class="consensus-summary__eyebrow" id="consensus-summary-label">Ketiga model sepakat</span>
                 <strong class="consensus-summary__verdict red" id="consensus-verdict">Pneumonia</strong>
               </div>
-              <p class="consensus-summary__note" id="consensus-verdict-note">Ketiga model sepakat mendeteksi pola pneumonia dengan keyakinan tinggi (&gt;90%).</p>
+              <p class="consensus-summary__note" id="consensus-verdict-note">Semua model memprediksi pneumonia, namun ada model dengan keyakinan di bawah 90% (67.98%).</p>
             </div>
 
             <div class="consensus-list" id="consensus-list">
@@ -104,7 +104,20 @@
                 <div class="consensus-row__top">
                   <div>
                     <div class="consensus-row__name">YOLOv8-cls</div>
-                    <div class="consensus-row__file">Recall Pneumonia 99.23%, Recall Normal 76.92%</div>
+                    <div class="consensus-row__file">Recall Pneumonia 95.99%, Recall Normal 97.69%</div>
+                  </div>
+                  <div class="consensus-row__metrics">
+                    <span class="consensus-row__class red">Pneumonia</span>
+                    <span class="consensus-row__pct">98.85%</span>
+                  </div>
+                </div>
+                <div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--pneu" style="transform:scaleX(0.9885)"></div></div>
+              </div>
+              <div class="consensus-row">
+                <div class="consensus-row__top">
+                  <div>
+                    <div class="consensus-row__name">ResNet50</div>
+                    <div class="consensus-row__file">Recall Pneumonia 97.89%, Recall Normal 94.80%</div>
                   </div>
                   <div class="consensus-row__metrics">
                     <span class="consensus-row__class red">Pneumonia</span>
@@ -116,34 +129,21 @@
               <div class="consensus-row">
                 <div class="consensus-row__top">
                   <div>
-                    <div class="consensus-row__name">ResNet50</div>
-                    <div class="consensus-row__file">Recall Pneumonia 99.49%, Recall Normal 67.52%</div>
-                  </div>
-                  <div class="consensus-row__metrics">
-                    <span class="consensus-row__class red">Pneumonia</span>
-                    <span class="consensus-row__pct">99.89%</span>
-                  </div>
-                </div>
-                <div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--pneu" style="transform:scaleX(0.9989)"></div></div>
-              </div>
-              <div class="consensus-row">
-                <div class="consensus-row__top">
-                  <div>
                     <div class="consensus-row__name">Custom CNN</div>
-                    <div class="consensus-row__file">Recall Pneumonia 95.13%, Recall Normal 62.82%</div>
+                    <div class="consensus-row__file">Recall Pneumonia 87.76%, Recall Normal 95.95%</div>
                   </div>
                   <div class="consensus-row__metrics">
                     <span class="consensus-row__class red">Pneumonia</span>
-                    <span class="consensus-row__pct">93.42%</span>
+                    <span class="consensus-row__pct">67.98%</span>
                   </div>
                 </div>
-                <div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--pneu" style="transform:scaleX(0.9342)"></div></div>
+                <div class="consensus-bar"><div class="consensus-bar__fill consensus-bar__fill--pneu" style="transform:scaleX(0.6798)"></div></div>
               </div>
             </div>
 
             <div class="consensus-notes">
               <h4 class="consensus-notes__title">Keterangan Recall dan panduan baca</h4>
-              <p><strong>Recall (Sensitivitas):</strong> Seberapa banyak kasus nyata yang berhasil ditangkap model tanpa terlewat. Ketiga model mencatat Recall Pneumonia 95.13% sampai 99.49% pada 390 foto uji pneumonia.</p>
+              <p><strong>Recall (Sensitivitas):</strong> Seberapa banyak kasus nyata yang berhasil ditangkap model tanpa terlewat. Ketiga model mencatat Recall Pneumonia 87.76% sampai 97.89% pada 474 foto uji pneumonia.</p>
               <p><strong>Keyakinan dan kesepakatan:</strong> Nilai &lt;70% berarti keyakinan sedang, 70% s.d. 90% baik, dan &gt;90% tinggi. Jika status Tidak Sepakat (2 vs 1), pemeriksaan oleh dokter tetap menjadi rujukan utama.</p>
             </div>
           </article>
@@ -155,17 +155,17 @@
     <section class="demo-section" id="evaluasi">
       <div class="demo-section__head">
         <div>
-          <h2>Evaluasi model pada 624 foto rontgen uji</h2>
-          <p>Diuji terpisah pada 390 foto pneumonia dan 234 foto normal.</p>
+          <h2>Evaluasi model pada 647 foto rontgen uji</h2>
+          <p>Diuji terpisah pada 474 foto pneumonia dan 173 foto normal tanpa irisan pasien.</p>
         </div>
         <span class="demo-section__no">02</span>
       </div>
       <div class="demo-section__body">
         <div class="card kpi-strip" style="margin-bottom:24px">
-          <div class="kpi"><p class="kpi__label">Akurasi uji YOLOv8-cls</p><p class="kpi__value red">90.87%</p><p class="kpi__note">567 dari 624 tebakan tepat</p></div>
-          <div class="kpi"><p class="kpi__label">Recall Pneumonia (YOLOv8)</p><p class="kpi__value">99.23%</p><p class="kpi__note">387 tepat, 3 kasus terlewat</p></div>
-          <div class="kpi"><p class="kpi__label">Total foto rontgen</p><p class="kpi__value">5,856</p><p class="kpi__note">4,468 latih, 764 validasi, 624 uji</p></div>
-          <div class="kpi"><p class="kpi__label">Recall Normal (YOLOv8)</p><p class="kpi__value">76.92%</p><p class="kpi__note">180 dari 234 foto normal benar</p></div>
+          <div class="kpi"><p class="kpi__label">Akurasi uji ResNet50</p><p class="kpi__value green">97.06%</p><p class="kpi__note">628 dari 647 tebakan tepat</p></div>
+          <div class="kpi"><p class="kpi__label">Recall Pneumonia (ResNet50)</p><p class="kpi__value">97.89%</p><p class="kpi__note">464 tepat, 10 kasus terlewat</p></div>
+          <div class="kpi"><p class="kpi__label">Total foto rontgen</p><p class="kpi__value">5,856</p><p class="kpi__note">4,478 latih, 731 validasi, 647 uji</p></div>
+          <div class="kpi"><p class="kpi__label">Recall Normal (ResNet50)</p><p class="kpi__value">94.80%</p><p class="kpi__note">164 dari 173 foto normal benar</p></div>
         </div>
 
         <div class="grid-2 grid-2--even" style="margin-bottom:24px">
@@ -173,7 +173,7 @@
             <div class="card-head--split">
               <div>
                 <h3 class="card__title">Perbandingan performa tiga model</h3>
-                <p class="card__sub">Skor metrik pada 624 foto uji (dalam persen)</p>
+                <p class="card__sub">Skor metrik pada 647 foto uji (dalam persen)</p>
               </div>
               <div class="legend legend--inline">
                 <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls</span>
@@ -191,36 +191,36 @@
                 </div>
                 <div class="bench-grid">
                   <div class="bench-group"><div class="bench-bars">
-                    <div class="bench-bar" style="height:90.9%;background:var(--red)"><span>90.9</span></div>
-                    <div class="bench-bar" style="height:87.5%;background:var(--green)"><span>87.5</span></div>
-                    <div class="bench-bar" style="height:83.0%;background:var(--slate)"><span>83.0</span></div>
+                    <div class="bench-bar" style="height:96.45%;background:var(--red)"><span>96.5</span></div>
+                    <div class="bench-bar" style="height:97.06%;background:var(--green)"><span>97.1</span></div>
+                    <div class="bench-bar" style="height:89.95%;background:var(--slate)"><span>90.0</span></div>
                   </div><p class="bench-group__label">Akurasi</p></div>
                   <div class="bench-group"><div class="bench-bars">
-                    <div class="bench-bar" style="height:98.4%;background:var(--red)"><span>98.4</span></div>
-                    <div class="bench-bar" style="height:98.8%;background:var(--green)"><span>98.8</span></div>
-                    <div class="bench-bar" style="height:88.6%;background:var(--slate)"><span>88.6</span></div>
-                  </div><p class="bench-group__label">Presisi</p></div>
+                    <div class="bench-bar" style="height:99.13%;background:var(--red)"><span>99.1</span></div>
+                    <div class="bench-bar" style="height:98.10%;background:var(--green)"><span>98.1</span></div>
+                    <div class="bench-bar" style="height:98.35%;background:var(--slate)"><span>98.3</span></div>
+                  </div><p class="bench-group__label">Presisi Pneu</p></div>
                   <div class="bench-group"><div class="bench-bars">
-                    <div class="bench-bar" style="height:76.9%;background:var(--red)"><span>76.9</span></div>
-                    <div class="bench-bar" style="height:67.5%;background:var(--green)"><span>67.5</span></div>
-                    <div class="bench-bar" style="height:62.8%;background:var(--slate)"><span>62.8</span></div>
-                  </div><p class="bench-group__label">Recall</p></div>
+                    <div class="bench-bar" style="height:95.99%;background:var(--red)"><span>96.0</span></div>
+                    <div class="bench-bar" style="height:97.89%;background:var(--green)"><span>97.9</span></div>
+                    <div class="bench-bar" style="height:87.76%;background:var(--slate)"><span>87.8</span></div>
+                  </div><p class="bench-group__label">Recall Pneu</p></div>
                   <div class="bench-group"><div class="bench-bars">
-                    <div class="bench-bar" style="height:86.3%;background:var(--red)"><span>86.3</span></div>
-                    <div class="bench-bar" style="height:80.2%;background:var(--green)"><span>80.2</span></div>
-                    <div class="bench-bar" style="height:73.5%;background:var(--slate)"><span>73.5</span></div>
+                    <div class="bench-bar" style="height:97.53%;background:var(--red)"><span>97.5</span></div>
+                    <div class="bench-bar" style="height:97.99%;background:var(--green)"><span>98.0</span></div>
+                    <div class="bench-bar" style="height:92.75%;background:var(--slate)"><span>92.8</span></div>
                   </div><p class="bench-group__label">F1-Score</p></div>
                 </div>
               </div>
             </div>
-            <p class="bench-foot">YOLOv8-cls unggul di Recall Normal (76.92%), seluruh Recall Pneumonia &gt;95%.</p>
+            <p class="bench-foot">ResNet50 unggul di Akurasi (97.06%) &amp; Recall Pneumonia (97.89%); seluruh Recall Normal &ge;94.80%.</p>
           </article>
 
           <article class="card pad">
             <div class="card-head--split">
               <div>
                 <h3 class="card__title">Radar perbandingan 4 metrik</h3>
-                <p class="card__sub">Satu pandangan keseimbangan model pada 624 foto uji</p>
+                <p class="card__sub">Satu pandangan keseimbangan model pada 647 foto uji</p>
               </div>
               <div class="legend legend--inline">
                 <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls</span>
@@ -229,7 +229,7 @@
               </div>
             </div>
             <div class="radar-wrap">
-              <svg class="radar-svg" viewBox="0 0 360 300" role="img" aria-label="Radar chart perbandingan Akurasi, Presisi, Recall, dan F1-Score">
+              <svg class="radar-svg" viewBox="-14 0 388 300" role="img" aria-label="Radar chart perbandingan Akurasi, Presisi Pneumonia, Recall Pneumonia, dan F1-Score">
                 <!-- Concentric diamond grid (25%, 50%, 75%, 100%) -->
                 <polygon class="radar-grid" points="180,50 282,152 180,254 78,152"></polygon>
                 <polygon class="radar-grid" points="180,75.5 256.5,152 180,228.5 103.5,152"></polygon>
@@ -238,17 +238,17 @@
                 <line class="radar-axis" x1="180" y1="50" x2="180" y2="254"></line>
                 <line class="radar-axis" x1="78" y1="152" x2="282" y2="152"></line>
 
-                <!-- Custom CNN: 83.01, 88.55, 62.82, 73.50 -->
-                <polygon class="radar-poly radar-poly--cnn" points="180,67.3 270.3,152 180,216.1 105.0,152"></polygon>
-                <!-- ResNet50: 87.50, 98.75, 67.52, 80.20 -->
-                <polygon class="radar-poly radar-poly--resnet" points="180,62.8 280.7,152 180,220.9 98.2,152"></polygon>
-                <!-- YOLOv8-cls: 90.87, 98.36, 76.92, 86.33 -->
-                <polygon class="radar-poly radar-poly--yolo" points="180,59.3 280.3,152 180,230.5 91.9,152"></polygon>
+                <!-- Custom CNN: 89.95, 98.35, 87.76, 92.75 -->
+                <polygon class="radar-poly radar-poly--cnn" points="180,60.3 280.3,152 180,241.5 85.4,152"></polygon>
+                <!-- YOLOv8-cls: 96.45, 99.13, 95.99, 97.53 -->
+                <polygon class="radar-poly radar-poly--yolo" points="180,53.6 281.1,152 180,249.9 80.5,152"></polygon>
+                <!-- ResNet50: 97.06, 98.10, 97.89, 97.99 -->
+                <polygon class="radar-poly radar-poly--resnet" points="180,53.0 280.1,152 180,251.8 80.1,152"></polygon>
 
                 <text class="radar-label" x="180" y="34" text-anchor="middle">Akurasi</text>
-                <text class="radar-label" x="292" y="156" text-anchor="start">Presisi</text>
-                <text class="radar-label" x="180" y="274" text-anchor="middle">Recall</text>
-                <text class="radar-label" x="68" y="156" text-anchor="end">F1-Score</text>
+                <text class="radar-label" x="290" y="156" text-anchor="start">Presisi Pneu</text>
+                <text class="radar-label" x="180" y="274" text-anchor="middle">Recall Pneu</text>
+                <text class="radar-label" x="70" y="156" text-anchor="end">F1-Score</text>
               </svg>
             </div>
             <p class="bench-foot">Semakin luas area poligon, semakin merata performa model di seluruh metrik uji.</p>
@@ -258,35 +258,35 @@
         <div class="grid-2 grid-2--even">
           <article class="card pad">
             <h3 class="card__title">Ringkasan evaluasi seluruh model</h3>
-            <p class="card__sub">Perbandingan akurasi, presisi, Recall, dan F1-Score pada 624 foto uji.</p>
+            <p class="card__sub">Perbandingan akurasi, presisi, Recall, dan F1-Score pada 647 foto uji.</p>
             <div class="table-wrap">
               <table class="demo-table demo-table--eval">
-                <thead><tr><th>Model</th><th>Akurasi</th><th>Presisi</th><th>Recall Pneu</th><th>Recall Norm</th><th>F1-Score</th></tr></thead>
+                <thead><tr><th>Model</th><th>Akurasi</th><th>Presisi Pneu</th><th>Recall Pneu</th><th>Recall Norm</th><th>F1-Score</th></tr></thead>
                 <tbody>
-                  <tr><td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Terpilih, 10 epoch</div></td><td class="red"><strong>90.87%</strong></td><td>98.36%</td><td><strong>99.23%</strong></td><td class="green"><strong>76.92%</strong></td><td>86.33%</td></tr>
-                  <tr><td><div class="model-name">ResNet50</div><div class="model-sub">Pralatih, 12 epoch</div></td><td><strong>87.50%</strong></td><td>98.75%</td><td><strong>99.49%</strong></td><td class="green">67.52%</td><td><strong>80.20%</strong></td></tr>
-                  <tr><td><div class="model-name">Custom CNN</div><div class="model-sub">Buatan sendiri, 12 epoch</div></td><td><strong>83.01%</strong></td><td>88.55%</td><td><strong>95.13%</strong></td><td class="warn">62.82%</td><td><strong>73.50%</strong></td></tr>
+                  <tr><td><div class="model-name">ResNet50</div><div class="model-sub">Terpilih, 12 epoch</div></td><td class="green"><strong>97.06%</strong></td><td>98.10%</td><td><strong>97.89%</strong></td><td class="green"><strong>94.80%</strong></td><td><strong>97.99%</strong></td></tr>
+                  <tr><td><div class="model-name">YOLOv8-cls</div><div class="model-sub">Deteksi cepat, 10 epoch</div></td><td><strong>96.45%</strong></td><td>99.13%</td><td><strong>95.99%</strong></td><td class="green"><strong>97.69%</strong></td><td><strong>97.53%</strong></td></tr>
+                  <tr><td><div class="model-name">Custom CNN</div><div class="model-sub">Buatan sendiri, 12 epoch</div></td><td><strong>89.95%</strong></td><td>98.35%</td><td class="warn"><strong>87.76%</strong></td><td class="green">95.95%</td><td><strong>92.75%</strong></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="card__foot">Recall Pneu: kasus pneumonia tertangkap (dari 390 foto). Recall Norm: foto normal benar (dari 234 foto).</p>
+            <p class="card__foot">Recall Pneu: kasus pneumonia tertangkap (dari 474 foto). Recall Norm: foto normal benar (dari 173 foto).</p>
           </article>
 
           <article class="card pad">
-            <h3 class="card__title">Matriks hasil YOLOv8-cls</h3>
-            <p class="card__sub">Sebaran prediksi terhadap label dokter (624 foto uji)</p>
+            <h3 class="card__title">Matriks hasil ResNet50</h3>
+            <p class="card__sub">Sebaran prediksi terhadap label dokter (647 foto uji)</p>
             <div class="matrix">
               <div></div>
               <div class="matrix__head">Prediksi pneumonia</div>
               <div class="matrix__head">Prediksi normal</div>
               <div class="matrix__row">Aktual pneumonia</div>
-              <div class="matrix__cell" style="background:var(--fc-green-soft);color:var(--green);border:1px solid var(--color-green-border)"><b>387</b><small>Benar pneumonia</small></div>
-              <div class="matrix__cell" style="background:var(--fc-red-soft);color:var(--red)"><b>3</b><small>Lolos sebagai normal</small></div>
+              <div class="matrix__cell" style="background:var(--fc-green-soft);color:var(--green);border:1px solid var(--color-green-border)"><b>464</b><small>Benar pneumonia</small></div>
+              <div class="matrix__cell" style="background:var(--fc-red-soft);color:var(--red)"><b>10</b><small>Lolos sebagai normal</small></div>
               <div class="matrix__row">Aktual normal</div>
-              <div class="matrix__cell" style="background:var(--fc-amber-soft);color:var(--amber-dark)"><b>54</b><small>Salah duga pneumonia</small></div>
-              <div class="matrix__cell" style="background:var(--fc-green-soft);color:var(--green)"><b>180</b><small>Benar normal</small></div>
+              <div class="matrix__cell" style="background:var(--fc-amber-soft);color:var(--amber-dark)"><b>9</b><small>Salah duga pneumonia</small></div>
+              <div class="matrix__cell" style="background:var(--fc-green-soft);color:var(--green)"><b>164</b><small>Benar normal</small></div>
             </div>
-            <p class="card__foot red">3 dari 390 kasus pneumonia terlewat (Recall Pneumonia 99.23%, Recall Normal 76.92%).</p>
+            <p class="card__foot red">10 dari 474 kasus pneumonia terlewat (Recall Pneumonia 97.89%, Recall Normal 94.80%).</p>
           </article>
         </div>
       </div>
@@ -307,99 +307,143 @@
             <div class="card-head--split">
               <div>
                 <h3 class="card__title">Kurva Train Loss vs Val Loss</h3>
-                <p class="card__sub">Garis putus menunjukkan proses latih, sedangkan garis penuh menunjukkan validasi.</p>
+                <p class="card__sub">Garis putus menunjukkan proses latih, sedangkan garis penuh menunjukkan validasi (skala seragam 0.00–3.60).</p>
               </div>
               <div class="legend legend--inline">
                 <span class="legend__item"><i class="legend__swatch legend__swatch--dashed"></i>Latih</span>
-                <span class="legend__item"><i class="legend__swatch" style="background:var(--green-fill)"></i>ResNet50 (Validasi)</span>
-                <span class="legend__item"><i class="legend__swatch" style="background:var(--slate)"></i>Custom CNN (Validasi)</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--green-fill)"></i>ResNet50</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--slate)"></i>Custom CNN</span>
               </div>
             </div>
 
             <div class="mini-chart-head">
-              <span>ResNet50 (stabil dengan augmentasi)</span>
-              <span class="mono muted">Terendah: 0.0660 (epoch 8)</span>
+              <span>YOLOv8-cls (stabil)</span>
+              <span class="mono muted">10 epoch</span>
             </div>
-            <svg class="curves curves--mini" viewBox="0 0 600 124" role="img" aria-label="Kurva Train Loss vs Val Loss ResNet50 12 epoch">
-              <line class="grid-line" x1="44" y1="16" x2="584" y2="16"></line>
-              <line class="grid-line" x1="44" y1="58" x2="584" y2="58"></line>
-              <line class="axis-line" x1="44" y1="100" x2="584" y2="100"></line>
-              <text x="4" y="20">0.40</text><text x="4" y="62">0.20</text><text x="4" y="104">0.00</text>
-              <polyline class="curve--dashed" points="44,22 93,67 142,74 191,78 240,81 289,80 339,84 388,86 437,92 486,88 535,92 584,93" style="stroke:var(--green-fill)"></polyline>
-              <polyline points="44,62 93,72 142,70 191,83 240,75 289,78 339,74 388,85 437,81 486,81 535,78 584,80" style="stroke:var(--green-fill)"></polyline>
-              <text x="40" y="118">1</text><text x="138" y="118">3</text><text x="236" y="118">5</text><text x="335" y="118">7</text><text x="433" y="118">9</text><text x="528" y="118">11</text><text x="577" y="118">12</text>
-            </svg>
+            <div class="chart-stage" data-chart-stage="loss-yolo">
+              <svg class="curves curves--mini" data-loss-chart="yolo" viewBox="0 0 600 116" role="img" aria-label="Kurva Train Loss vs Val Loss YOLOv8-cls 10 epoch">
+                <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+                <line class="grid-line" x1="44" y1="48" x2="584" y2="48"></line>
+                <line class="axis-line" x1="44" y1="82" x2="584" y2="82"></line>
+                <text x="4" y="18">3.60</text><text x="4" y="52">1.80</text><text x="4" y="86">0.00</text>
+              </svg>
+              <div class="chart-tooltip" hidden></div>
+            </div>
 
-            <div class="mini-chart-head" style="margin-top:16px">
-              <span>Custom CNN (fluktuasi awal lalu stabil)</span>
-              <span class="mono muted">Terendah: 0.2025 (epoch 10)</span>
+            <div class="mini-chart-head" style="margin-top:12px">
+              <span>ResNet50 (stabil dengan augmentasi)</span>
+              <span class="mono muted">12 epoch</span>
             </div>
-            <svg class="curves curves--mini" viewBox="0 0 600 124" role="img" aria-label="Kurva Train Loss vs Val Loss Custom CNN 12 epoch">
-              <line class="grid-line" x1="44" y1="16" x2="584" y2="16"></line>
-              <line class="grid-line" x1="44" y1="58" x2="584" y2="58"></line>
-              <line class="axis-line" x1="44" y1="100" x2="584" y2="100"></line>
-              <text x="4" y="20">1.80</text><text x="4" y="62">0.90</text><text x="4" y="104">0.00</text>
-              <polyline class="curve--dashed" points="44,76 93,82 142,84 191,84 240,86 289,87 339,88 388,89 437,90 486,90 535,92 584,90" style="stroke:var(--slate)"></polyline>
-              <polyline points="44,21 93,22 142,46 191,55 240,68 289,21 339,52 388,38 437,88 486,89 535,82 584,86" style="stroke:var(--slate)"></polyline>
-              <text x="40" y="118">1</text><text x="138" y="118">3</text><text x="236" y="118">5</text><text x="335" y="118">7</text><text x="433" y="118">9</text><text x="528" y="118">11</text><text x="577" y="118">12</text>
-            </svg>
-            <p class="bench-foot">Bobot terbaik disimpan pada loss validasi terendah: epoch 8 (ResNet50 0.0660) dan epoch 10 (Custom CNN 0.2025).</p>
+            <div class="chart-stage" data-chart-stage="loss-resnet">
+              <svg class="curves curves--mini" data-loss-chart="resnet" viewBox="0 0 600 116" role="img" aria-label="Kurva Train Loss vs Val Loss ResNet50 12 epoch">
+                <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+                <line class="grid-line" x1="44" y1="48" x2="584" y2="48"></line>
+                <line class="axis-line" x1="44" y1="82" x2="584" y2="82"></line>
+                <text x="4" y="18">3.60</text><text x="4" y="52">1.80</text><text x="4" y="86">0.00</text>
+              </svg>
+              <div class="chart-tooltip" hidden></div>
+            </div>
+
+            <div class="mini-chart-head" style="margin-top:12px">
+              <span>Custom CNN (fluktuasi awal lalu stabil)</span>
+              <span class="mono muted">12 epoch</span>
+            </div>
+            <div class="chart-stage" data-chart-stage="loss-cnn">
+              <svg class="curves curves--mini" data-loss-chart="cnn" viewBox="0 0 600 116" role="img" aria-label="Kurva Train Loss vs Val Loss Custom CNN 12 epoch">
+                <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+                <line class="grid-line" x1="44" y1="48" x2="584" y2="48"></line>
+                <line class="axis-line" x1="44" y1="82" x2="584" y2="82"></line>
+                <text x="4" y="18">3.60</text><text x="4" y="52">1.80</text><text x="4" y="86">0.00</text>
+              </svg>
+              <div class="chart-tooltip" hidden></div>
+            </div>
+            <p class="bench-foot">Loss validasi terendah: <strong>YOLOv8-cls 0.0826</strong> (ep 8), <strong>ResNet50 0.0878</strong> (ep 11), dan <strong>Custom CNN 0.3186</strong> (ep 8). Area arsir menunjukkan selisih latih–validasi.</p>
           </article>
 
           <article class="card pad">
             <div class="card-head--split">
               <div>
                 <h3 class="card__title">Akurasi Latih vs Validasi</h3>
-                <p class="card__sub">Garis putus menunjukkan akurasi latih, sedangkan garis penuh menunjukkan validasi tiap epoch.</p>
+                <p class="card__sub">Garis putus menunjukkan akurasi latih, sedangkan garis penuh menunjukkan validasi (skala 0–100%).</p>
               </div>
               <div class="legend legend--inline">
-                <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls (Uji 90.87%)</span>
-                <span class="legend__item"><i class="legend__swatch" style="background:var(--green-fill)"></i>ResNet50 (Uji 87.50%)</span>
-                <span class="legend__item"><i class="legend__swatch" style="background:var(--slate)"></i>Custom CNN (Uji 83.01%)</span>
+                <span class="legend__item"><i class="legend__swatch legend__swatch--dashed"></i>Latih</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--red)"></i>YOLOv8-cls</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--green-fill)"></i>ResNet50</span>
+                <span class="legend__item"><i class="legend__swatch" style="background:var(--slate)"></i>Custom CNN</span>
               </div>
             </div>
-            <svg class="curves curves--acc" viewBox="0 0 600 260" role="img" aria-label="Grafik akurasi latih dan validasi 12 epoch untuk tiga model">
-              <line class="grid-line" x1="44" y1="20" x2="584" y2="20"></line>
-              <line class="grid-line" x1="44" y1="78" x2="584" y2="78"></line>
-              <line class="grid-line" x1="44" y1="136" x2="584" y2="136"></line>
-              <line class="grid-line" x1="44" y1="194" x2="584" y2="194"></line>
-              <line class="axis-line" x1="44" y1="226" x2="584" y2="226"></line>
-              <text x="6" y="24">100%</text><text x="12" y="82">80%</text><text x="12" y="140">60%</text><text x="12" y="198">40%</text><text x="12" y="230">30%</text>
-              <polyline class="curve--dashed" points="44,62 93,50 142,46 191,42 240,41 289,39 339,37 388,35 437,32 486,34 535,33 584,32" style="stroke:var(--slate)"></polyline>
-              <polyline points="44,214 93,88 142,176 191,71 240,54 289,85 339,74 388,72 437,29 486,39 535,63 584,50" style="stroke:var(--slate)"></polyline>
-              <polyline class="curve--dashed" points="44,43 93,32 142,30 191,28 240,27 289,26 339,25 388,24 437,22 486,23 535,22 584,22" style="stroke:var(--green-fill)"></polyline>
-              <polyline points="44,38 93,30 142,36 191,26 240,32 289,30 339,33 388,26 437,28 486,30 535,30 584,29" style="stroke:var(--green-fill)"></polyline>
-              <polyline points="44,30 93,32 142,42 191,35 240,25 289,42 339,26 388,32 437,29 486,26" style="stroke:var(--red)"></polyline>
-              <text x="40" y="248">1</text><text x="89" y="248">2</text><text x="138" y="248">3</text><text x="187" y="248">4</text><text x="236" y="248">5</text><text x="285" y="248">6</text><text x="335" y="248">7</text><text x="384" y="248">8</text><text x="433" y="248">9</text><text x="479" y="248">10</text><text x="528" y="248">11</text><text x="577" y="248">12</text>
-            </svg>
-            <p class="bench-foot">Dengan augmentasi dan validasi berbasis ID pasien, kurva YOLOv8-cls stabil hingga puncak validasi 98.17%.</p>
+
+            <div class="mini-chart-head">
+              <span>YOLOv8-cls (kurva validasi)</span>
+              <span class="mono muted">10 epoch</span>
+            </div>
+            <div class="chart-stage" data-chart-stage="acc-yolo">
+              <svg class="curves curves--mini" data-acc-panel="yolo" viewBox="0 0 600 116" role="img" aria-label="Kurva Akurasi Validasi YOLOv8-cls 10 epoch">
+                <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+                <line class="grid-line" x1="44" y1="48" x2="584" y2="48"></line>
+                <line class="axis-line" x1="44" y1="82" x2="584" y2="82"></line>
+                <text x="6" y="18">100%</text><text x="12" y="52">50%</text><text x="18" y="86">0%</text>
+              </svg>
+              <div class="chart-tooltip" hidden></div>
+            </div>
+
+            <div class="mini-chart-head" style="margin-top:12px">
+              <span>ResNet50 (stabil dengan augmentasi)</span>
+              <span class="mono muted">12 epoch</span>
+            </div>
+            <div class="chart-stage" data-chart-stage="acc-resnet">
+              <svg class="curves curves--mini" data-acc-panel="resnet" viewBox="0 0 600 116" role="img" aria-label="Kurva Akurasi Latih vs Validasi ResNet50 12 epoch">
+                <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+                <line class="grid-line" x1="44" y1="48" x2="584" y2="48"></line>
+                <line class="axis-line" x1="44" y1="82" x2="584" y2="82"></line>
+                <text x="6" y="18">100%</text><text x="12" y="52">50%</text><text x="18" y="86">0%</text>
+              </svg>
+              <div class="chart-tooltip" hidden></div>
+            </div>
+
+            <div class="mini-chart-head" style="margin-top:12px">
+              <span>Custom CNN (fluktuasi awal lalu stabil)</span>
+              <span class="mono muted">12 epoch</span>
+            </div>
+            <div class="chart-stage" data-chart-stage="acc-cnn">
+              <svg class="curves curves--mini" data-acc-panel="cnn" viewBox="0 0 600 116" role="img" aria-label="Kurva Akurasi Latih vs Validasi Custom CNN 12 epoch">
+                <line class="grid-line" x1="44" y1="14" x2="584" y2="14"></line>
+                <line class="grid-line" x1="44" y1="48" x2="584" y2="48"></line>
+                <line class="axis-line" x1="44" y1="82" x2="584" y2="82"></line>
+                <text x="6" y="18">100%</text><text x="12" y="52">50%</text><text x="18" y="86">0%</text>
+              </svg>
+              <div class="chart-tooltip" hidden></div>
+            </div>
+            <p class="bench-foot">Akurasi validasi tertinggi: <strong>ResNet50 97.67%</strong> (ep 5), <strong>YOLOv8-cls 96.44%</strong> (ep 8), dan <strong>Custom CNN 91.93%</strong> (ep 7).</p>
           </article>
         </div>
 
         <article class="card pad">
           <h3 class="card__title">Ringkasan kondisi latih tiap model</h3>
-          <p class="card__sub">Ketiga model memakai pembagian data berbasis ID pasien yang sama (4,468 latih dan 764 validasi tanpa irisan pasien).</p>
+          <p class="card__sub">Ketiga model memakai pembagian data berbasis ID pasien yang sama (4,478 latih dan 731 validasi tanpa irisan pasien).</p>
           <div class="train-cond-grid">
             <div class="train-cond">
               <div class="train-cond__head">
                 <span class="train-cond__name red">YOLOv8-cls</span>
                 <span class="train-cond__meta">10 epoch, 160x160</span>
               </div>
-              <p class="train-cond__note">Augmentasi otomatis dan validasi berbasis ID pasien menjaga kurva tetap stabil hingga puncak validasi 98.17% dan uji 90.87%.</p>
+              <p class="train-cond__note">Augmentasi otomatis dan validasi berbasis ID pasien menjaga kurva tetap stabil hingga puncak validasi 96.44% (ep 8) dan uji 96.45%.</p>
             </div>
             <div class="train-cond">
               <div class="train-cond__head">
                 <span class="train-cond__name green">ResNet50</span>
                 <span class="train-cond__meta">12 epoch, 150x150</span>
               </div>
-              <p class="train-cond__note">Memakai augmentasi acak, normalisasi standar, dan bobot terbaik pada epoch 8 (loss 0.0660) dengan akurasi uji 87.50%.</p>
+              <p class="train-cond__note">Memakai augmentasi acak, normalisasi standar, dan bobot terbaik pada epoch 11 (loss 0.0878) dengan akurasi uji tertinggi 97.06%.</p>
             </div>
             <div class="train-cond">
               <div class="train-cond__head">
                 <span class="train-cond__name slate">Custom CNN</span>
                 <span class="train-cond__meta">12 epoch, 150x150</span>
               </div>
-              <p class="train-cond__note">Memakai augmentasi acak dan pembobot kelas. Bobot terbaik disimpan di epoch 10 (loss 0.2025) dengan akurasi uji 83.01%.</p>
+              <p class="train-cond__note">Memakai augmentasi acak dan pembobot kelas. Bobot terbaik disimpan di epoch 8 (loss 0.3186) dengan akurasi uji 89.95%.</p>
             </div>
           </div>
         </article>
@@ -407,6 +451,6 @@
     </section>
   </main>
 
-  <script src="assets/js/app.js?v=10"></script>
+  <script src="assets/js/app.js?v=19"></script>
 </body>
 </html>
